@@ -12,7 +12,14 @@ if [ ! -f "$V/fr_FR-tom-medium.onnx" ]; then
   curl -sL -o tom.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2
   tar xjf tom.tar.bz2 && rm tom.tar.bz2 && mv vits-piper-fr_FR-tom-medium fr_FR-tom-medium
 fi
-# Voix principale (profils "conte" et "timothee") : UPMC, locuteur 1 (Pierre), + retouche PSOLA dans tts.py
+# Voix humaine (profils "conte" et "timothee") : Supertonic 3 (licence modèle OpenRAIL-M), via sherpa-onnx
+pip install -q --break-system-packages "sherpa-onnx>=1.12" soundfile 2>/dev/null || true
+S=~/voices/sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+if [ ! -f "$S/vocoder.int8.onnx" ]; then
+  mkdir -p ~/voices && cd ~/voices
+  curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj
+fi
+# Voix de secours (profil "piper") : UPMC
 U=~/voices/vits-piper-fr_FR-upmc-medium
 if [ ! -f "$U/fr_FR-upmc-medium.onnx" ]; then
   mkdir -p ~/voices && cd ~/voices

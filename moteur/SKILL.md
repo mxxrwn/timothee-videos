@@ -7,7 +7,7 @@ description: Crée des vidéos verticales TikTok/Reels d'histoires narrées en f
 
 Recrée le format d'une vidéo virale analysée (série « Eugène la larve », ~72 s) : un narrateur pince-sans-rire raconte la vie d'un personnage en phrases très courtes, chaque phrase = un plan, avec des étiquettes de données qui « mesurent » le personnage, des écrans d'appli, et une fin interactive qui fait commenter pour l'épisode suivant.
 
-Pipeline 100 % local : **histoire JSON → voix (Piper, voix française UPMC « Pierre » retouchée en PSOLA pour ressembler aux vidéos modèles) → rendu image par image dans Chrome headless (décors SVG + personnages 3D three.js + surimpressions SVG) → voix + bruitages doux (AUCUNE musique, aucun fond sonore) → MP4 1080×1920 30 fps.**
+Pipeline 100 % local : **histoire JSON → voix (Supertonic 3, voix humaine, sans retouche) → rendu image par image dans Chrome headless (décors SVG + personnages 3D three.js + surimpressions SVG) → voix + bruitages doux (AUCUNE musique, aucun fond sonore) → MP4 1080×1920 30 fps.**
 
 ## 1. Installer (une fois par session)
 ```bash
@@ -17,10 +17,11 @@ three.js est fourni dans `scripts/three.module.js` (licence MIT, `THREE_LICENSE.
 
 ## 2. Durée et voix (réglages validés par Marwane)
 - **Durée cible : 1 min à 1 min 15.** Environ 38-42 beats, ~330 mots lus. `tts.py` affiche la durée : hors cible, ajouter/couper des beats avant de toucher à la vitesse.
-- Voix : `"voice": {"profil": "conte" | "timothee", "pad": 0.06, "min": 0.7}`. **Ne plus mettre `pitch`/`tempo`/`length_scale`** (anciens réglages de la voix Tom, rejetés par Marwane le 03/12 : « la voix est mauvaise »). Profils dans `tts.py` (`PROFILES`) :
-  - `conte` (Une Seule Règle) : UPMC locuteur 1, hauteur ×1.2, intonation ×1.4, débit ×1.25, pauses internes ≤ 0,14 s. Mesures vs la vidéo modèle : hauteur 151/156 Hz, amplitude d'intonation 15/14,5 demi-tons, ressemblance d'empreinte vocale 0,45 (ancienne voix 0,11).
-  - `timothee` : même voix, hauteur ×0.9, intonation ×1.4, débit ×1.25. Ressemblance 0,49 avec la vidéo modèle Timothée (ancienne voix 0,09).
-  - Les deux voix modèles sont deux personnes différentes (ressemblance entre elles ≈ 0,3) : garder un profil par compte.
+- Voix : `"voice": {"profil": "conte" | "timothee", "pad": 0.06, "min": 0.7}` → **voix humaine Supertonic 3** (sherpa-onnx, 10 voix, `lang` fr). Marwane a jugé « horrible » toute voix Piper retouchée : **ne jamais retoucher la hauteur** d'une voix (PSOLA/rubberband) et ne pas revenir à Piper (profil `piper` = secours uniquement).
+  - `conte` (Une Seule Règle) : voix masculine sid 5, vitesse 1.15. La plus proche de la vidéo modèle (empreinte 0,32/0,40), transcription Whisper sans faute sur le texte test.
+  - `timothee` : voix masculine sid 9, vitesse 1.25. La plus proche de la vidéo modèle Timothée (0,58/0,44).
+  - Réglages possibles par beat : `"speed"` (1.0 lent – 1.3 rapide), `"sid"` (0-4 voix féminines, 5-9 masculines). Ex. une réplique de mamie : `"sid": 2`.
+  - Écrire les nombres en lettres et éviter les mots inventés difficiles à lire ; un nom propre mal lu → l'écrire comme il se prononce.
 - Pas de clonage de la voix d'un autre créateur : on choisit et règle des voix libres pour s'en rapprocher. Si Marwane veut sa propre voix, il enregistre les `say` et on remplace `narration.wav` en gardant les timings.
 - Changer la voix d'une vidéo déjà rendue sans refaire l'image : `python3 scripts/tts.py $S $O2 --fit $O/timeline.json` (garde les durées de beats et cale la voix sur l'ancienne pour les sous-titres), lier `$O/video_muette.mp4` dans `$O2`, puis `mix.py`.
 

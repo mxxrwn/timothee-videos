@@ -1,7 +1,7 @@
 # Fabriquer et programmer une vidéo « Une Seule Règle »
 
 
-> **Voix (03/12/2026)** : bloc `"voice": {"profil": "conte", "pad": 0.06, "min": 0.7}` obligatoire. Ne jamais remettre `pitch`/`tempo`/`length_scale` ni la voix Tom : Marwane l'a jugée mauvaise. Lancer `bash moteur/scripts/setup.sh` avant tout (installe la voix UPMC et praat-parselmouth).
+> **Voix (03/12/2026)** : bloc `"voice": {"profil": "conte", "pad": 0.06, "min": 0.7}` obligatoire. Voix humaine Supertonic 3 (installée par `bash moteur/scripts/setup.sh`, à lancer avant tout). Ne jamais retoucher la hauteur de la voix ni revenir aux voix Piper : Marwane les a jugées horribles.
 
 Deux tâches par jour : **~1 h → vidéo de 9 h**, **~13 h → vidéo de 20 h** (heure de Paris).
 

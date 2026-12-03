@@ -4,23 +4,26 @@
 usage: python3 tts.py story.json OUTDIR [--voice /chemin/voix.onnx] [--speed 0.9] [--fit ancienne_timeline.json]
 Sortie : OUTDIR/timeline.json, OUTDIR/narration.wav, OUTDIR/beats/NNN.wav
 
-Voix : "profil" dans story["voice"] -> "conte" (Une Seule Règle) ou "timothee".
-Profils réglés le 03/12/2026 en mesurant la ressemblance (empreinte vocale 3D-Speaker + TitaNet,
-hauteur médiane, amplitude d'intonation, débit, pauses) avec les vidéos de référence de Marwane.
+Voix : "profil" dans story["voice"] -> "conte" (Une Seule Règle) ou "timothee" : voix humaines Supertonic 3.
+Choisies le 03/12/2026 parmi les 10 voix du modèle en mesurant la ressemblance (empreinte vocale 3D-Speaker
++ TitaNet) avec les vidéos modèles de Marwane et la prononciation (transcription Whisper).
 --fit : garde exactement les durées d'une timeline existante (changer la voix d'une vidéo déjà rendue sans re-rendre l'image).
 """
 import argparse, json, os, subprocess, wave
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
+ST = os.path.expanduser("~/voices/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/")
 UPMC = os.path.expanduser("~/voices/vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx")
 PROFILES = {
-    # ressemblance avec la référence « conte » : 0.44 / 0.46 (ancienne voix : 0.11 / 0.20)
-    "conte":    dict(voice=UPMC, speaker=1, length_scale=0.85, noise_scale=0.75, noise_w=0.9,
-                     shift=1.2, range=1.4, ptempo=1.25, maxpause=0.14, lowpass=8000),
-    # ressemblance avec la référence « Timothée » : 0.48 / 0.50 (ancienne voix : 0.09 / 0.17)
-    "timothee": dict(voice=UPMC, speaker=1, length_scale=0.85, noise_scale=0.75, noise_w=0.9,
-                     shift=0.9, range=1.4, ptempo=1.25, maxpause=0.12, lowpass=8000),
+    # Voix humaine Supertonic 3 (modèle « flow matching », 44,1 kHz) — AUCUNE retouche de hauteur (la retouche sonnait faux).
+    # sid 5 = voix masculine la plus proche de la vidéo modèle « conte » (empreinte 0.32/0.40), transcription Whisper sans faute.
+    "conte":    dict(engine="supertonic", sid=5, speed=1.15, steps=12, lowpass=11000),
+    # sid 9 = voix masculine la plus proche de la vidéo modèle Timothée (empreinte 0.58/0.44).
+    "timothee": dict(engine="supertonic", sid=9, speed=1.25, steps=12, lowpass=11000),
+    # ancienne voix Piper retouchée (rejetée par Marwane : « horrible ») — gardée seulement en secours
+    "piper":    dict(engine="piper", voice=UPMC, speaker=1, length_scale=0.85, noise_scale=0.75, noise_w=0.9,
+                     shift=1.0, range=1.0, ptempo=1.15, maxpause=0.14, lowpass=8000),
 }
 
 ap = argparse.ArgumentParser()
@@ -37,8 +40,27 @@ for k, v in prof.items(): meta.setdefault(k, v)
 meta.pop("pitch", None); meta.pop("tempo", None)  # anciens réglages rubberband (voix tom) : abandonnés
 speed = a.speed or meta.get("length_scale", 0.85)
 pad = meta.get("pad", 0.12)
-voice = PiperVoice.load(a.voice or meta["voice"])
-sr = voice.config.sample_rate
+if meta.get("engine") == "supertonic":
+    import sherpa_onnx
+    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+        supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
+            duration_predictor=ST + "duration_predictor.int8.onnx", text_encoder=ST + "text_encoder.int8.onnx",
+            vector_estimator=ST + "vector_estimator.int8.onnx", vocoder=ST + "vocoder.int8.onnx", tts_json=ST + "tts.json",
+            unicode_indexer=ST + "unicode_indexer.bin", voice_style=ST + "voice.bin"),
+        num_threads=os.cpu_count() or 2, provider="cpu")))
+    sr = tts.sample_rate
+    def synth(text, b):
+        g = sherpa_onnx.GenerationConfig(); g.sid = int(b.get("sid", meta["sid"])); g.num_steps = int(meta.get("steps", 12))
+        g.speed = float(b.get("speed", meta.get("speed", 1.15))); g.extra["lang"] = "fr"
+        return np.array(tts.generate(text, g).samples, dtype=np.float32)
+else:
+    voice = PiperVoice.load(a.voice or meta["voice"])
+    sr = voice.config.sample_rate
+    def synth(text, b):
+        cfg = SynthesisConfig(length_scale=b.get("length_scale", speed), noise_scale=meta.get("noise_scale", 0.6),
+                              noise_w_scale=meta.get("noise_w", 0.7), speaker_id=meta.get("speaker"))
+        parts = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16).astype(np.float32) / 32768 for c in voice.synthesize(text, syn_config=cfg)]
+        return np.concatenate(parts) if parts else np.zeros(0, np.float32)
 fit = json.load(open(a.fit)) if a.fit else None
 os.makedirs(os.path.join(a.out, "beats"), exist_ok=True)
 
@@ -73,7 +95,8 @@ def voice_fx(x):
     pour enlever le grésillement aigu des voix de synthèse."""
     if meta.get("maxpause"):
         x = ff(x, [f"silenceremove=stop_periods=-1:stop_duration={meta['maxpause']}:stop_threshold=-40dB"])
-    x = psola(x, meta.get("shift", 1.0), meta.get("range", 1.0), meta.get("ptempo", 1.0))
+    if meta.get("engine") != "supertonic":
+        x = psola(x, meta.get("shift", 1.0), meta.get("range", 1.0), meta.get("ptempo", 1.0))
     f = []
     if meta.get("lowpass"): f.append(f"lowpass=f={meta['lowpass']}:poles=2")
     f.append("deesser=i=0.6:m=0.5:f=0.5")
@@ -90,10 +113,8 @@ for i, b in enumerate(story["beats"]):
     say = (b.get("say") or "").replace("*", "").strip()
     audio = np.zeros(0, dtype=np.float32)
     if say:
-        cfg = SynthesisConfig(length_scale=b.get("length_scale", speed), noise_scale=meta.get("noise_scale", 0.6),
-                              noise_w_scale=meta.get("noise_w", 0.7), speaker_id=meta.get("speaker"))
-        parts = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16).astype(np.float32) / 32768 for c in voice.synthesize(say, syn_config=cfg)]
-        audio = trim(voice_fx(np.concatenate(parts))) if parts else audio
+        raw = synth(say, b)
+        audio = trim(voice_fx(raw)) if len(raw) else audio
     dur = max(b.get("min", meta.get("min", 0.85)), len(audio) / sr + pad) + b.get("hold", 0.0)
     if fit:
         # même durée de beat, et voix calée sur la durée d'origine pour que les sous-titres mot à mot restent synchro
