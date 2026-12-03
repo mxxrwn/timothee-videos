@@ -1,8 +1,14 @@
 {
   "serie": "Timothée — compte TikTok timothe.lharcel",
-  "creneaux": ["09:00", "20:00"],
+  "creneaux": [
+    "09:00",
+    "20:00"
+  ],
   "fuseau": "Europe/Paris",
-  "jauges": { "CONFIANCE": 18, "FORCE": 0 },
+  "jauges": {
+    "CONFIANCE": 18,
+    "FORCE": 0
+  },
   "episodes": [
     {
       "numero": 1,
@@ -10,13 +16,35 @@
       "titre": "Tim-boule",
       "sortie": "2026-12-03T20:00:00+01:00",
       "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-ep01/ep01.mp4",
-      "buffer_post_id": null,
+      "buffer_post_id": "6b1150350708799a64bb4ed9",
       "tiktok_video_id": null,
       "description": "Qui a mis Kylian au tapis ? 👀 Réponse dans 30 jours…\nMuscu 🏋️ ou boxe 🥊 ? Vote en commentaire, l'épisode de demain dépend de toi 👇\n\n#harcelement #harcelementscolaire #histoire #animation3d #serie #pourtoi #fyp",
       "question": "Par quoi Timothée commence ?",
-      "options": { "muscu": ["muscu", "muscul", "🏋", "fonte", "salle"], "boxe": ["boxe", "boxing", "🥊", "gant"] },
+      "options": {
+        "muscu": [
+          "muscu",
+          "muscul",
+          "🏋",
+          "fonte",
+          "salle"
+        ],
+        "boxe": [
+          "boxe",
+          "boxing",
+          "🥊",
+          "gant"
+        ]
+      },
       "option_par_defaut": "boxe",
       "resultat_vote": null
     }
-  ]
+  ],
+  "buffer": {
+    "organisation": "6b114740a87193d8c4dd55ab",
+    "canal_tiktok": "6b11494e8541f09ecb2df2d9"
+  },
+  "windsor": {
+    "connecteur": "tiktok_organic",
+    "compte": "_0002aGB_VE71gLWNUNKvprMAM3NuFehziqe"
+  }
 }
