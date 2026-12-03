@@ -2,8 +2,8 @@
  "title": "Timothée — Épisode 1 : Tim-tombe",
  "chip": "TIMOTHÉE · ÉPISODE 1",
  "voice": {
-  "length_scale": 0.9,
-  "pad": 0.1
+  "pad": 0.1,
+  "profil": "timothee"
  },
  "beats": [
   {

@@ -1,12 +1,9 @@
 {
  "title": "L'Allumeur — Partie 1",
  "voice": {
-  "length_scale": 0.82,
   "pad": 0.06,
   "min": 0.7,
-  "pitch": 1.16,
-  "lowpass": 7000,
-  "tempo": 1.12
+  "profil": "conte"
  },
  "beats": [
   {

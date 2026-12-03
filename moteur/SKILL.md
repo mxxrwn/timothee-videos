@@ -7,7 +7,7 @@ description: Crée des vidéos verticales TikTok/Reels d'histoires narrées en f
 
 Recrée le format d'une vidéo virale analysée (série « Eugène la larve », ~72 s) : un narrateur pince-sans-rire raconte la vie d'un personnage en phrases très courtes, chaque phrase = un plan, avec des étiquettes de données qui « mesurent » le personnage, des écrans d'appli, et une fin interactive qui fait commenter pour l'épisode suivant.
 
-Pipeline 100 % local : **histoire JSON → voix (Piper, voix française Tom, réglée) → rendu image par image dans Chrome headless (décors SVG + personnages 3D three.js + surimpressions SVG) → voix + bruitages doux (AUCUNE musique, aucun fond sonore) → MP4 1080×1920 30 fps.**
+Pipeline 100 % local : **histoire JSON → voix (Piper, voix française UPMC « Pierre » retouchée en PSOLA pour ressembler aux vidéos modèles) → rendu image par image dans Chrome headless (décors SVG + personnages 3D three.js + surimpressions SVG) → voix + bruitages doux (AUCUNE musique, aucun fond sonore) → MP4 1080×1920 30 fps.**
 
 ## 1. Installer (une fois par session)
 ```bash
@@ -17,8 +17,12 @@ three.js est fourni dans `scripts/three.module.js` (licence MIT, `THREE_LICENSE.
 
 ## 2. Durée et voix (réglages validés par Marwane)
 - **Durée cible : 1 min à 1 min 15.** Environ 38-42 beats, ~330 mots lus. `tts.py` affiche la durée : hors cible, ajouter/couper des beats avant de toucher à la vitesse.
-- Voix par défaut dans le JSON : `"voice": {"length_scale": 0.8, "tempo": 1.21, "pitch": 1.16, "lowpass": 7000, "pad": 0.04, "min": 0.6}` — voix Tom calée sur la vidéo modèle (hauteur ~160 Hz, débit rapide), passe-bas + de-esser contre le grésillement. Ne pas descendre `lowpass` sous 6000 ni monter `tempo` au-delà de 1.3.
-- Pas de clonage de voix possible ici ; si Marwane veut sa propre voix, il enregistre les `say` et on remplace `narration.wav` en gardant les timings.
+- Voix : `"voice": {"profil": "conte" | "timothee", "pad": 0.06, "min": 0.7}`. **Ne plus mettre `pitch`/`tempo`/`length_scale`** (anciens réglages de la voix Tom, rejetés par Marwane le 03/12 : « la voix est mauvaise »). Profils dans `tts.py` (`PROFILES`) :
+  - `conte` (Une Seule Règle) : UPMC locuteur 1, hauteur ×1.2, intonation ×1.4, débit ×1.25, pauses internes ≤ 0,14 s. Mesures vs la vidéo modèle : hauteur 151/156 Hz, amplitude d'intonation 15/14,5 demi-tons, ressemblance d'empreinte vocale 0,45 (ancienne voix 0,11).
+  - `timothee` : même voix, hauteur ×0.9, intonation ×1.4, débit ×1.25. Ressemblance 0,49 avec la vidéo modèle Timothée (ancienne voix 0,09).
+  - Les deux voix modèles sont deux personnes différentes (ressemblance entre elles ≈ 0,3) : garder un profil par compte.
+- Pas de clonage de la voix d'un autre créateur : on choisit et règle des voix libres pour s'en rapprocher. Si Marwane veut sa propre voix, il enregistre les `say` et on remplace `narration.wav` en gardant les timings.
+- Changer la voix d'une vidéo déjà rendue sans refaire l'image : `python3 scripts/tts.py $S $O2 --fit $O/timeline.json` (garde les durées de beats et cale la voix sur l'ancienne pour les sous-titres), lier `$O/video_muette.mp4` dans `$O2`, puis `mix.py`.
 
 ## 3. Écrire l'histoire (le plus important)
 Copier `examples/timothee-ep1.json` (73 s, référence validée) et le réécrire.

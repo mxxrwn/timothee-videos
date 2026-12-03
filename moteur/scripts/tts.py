@@ -1,40 +1,83 @@
 #!/usr/bin/env python3
 """Voix off : synthétise chaque beat (champ "say") avec Piper et écrit la timeline.
 
-usage: python3 tts.py story.json OUTDIR [--voice /chemin/voix.onnx] [--speed 0.9]
+usage: python3 tts.py story.json OUTDIR [--voice /chemin/voix.onnx] [--speed 0.9] [--fit ancienne_timeline.json]
 Sortie : OUTDIR/timeline.json, OUTDIR/narration.wav, OUTDIR/beats/NNN.wav
+
+Voix : "profil" dans story["voice"] -> "conte" (Une Seule Règle) ou "timothee".
+Profils réglés le 03/12/2026 en mesurant la ressemblance (empreinte vocale 3D-Speaker + TitaNet,
+hauteur médiane, amplitude d'intonation, débit, pauses) avec les vidéos de référence de Marwane.
+--fit : garde exactement les durées d'une timeline existante (changer la voix d'une vidéo déjà rendue sans re-rendre l'image).
 """
 import argparse, json, os, subprocess, wave
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
-DEFAULT_VOICE = os.path.expanduser("~/voices/fr_FR-tom-medium/fr_FR-tom-medium.onnx")
+UPMC = os.path.expanduser("~/voices/vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx")
+PROFILES = {
+    # ressemblance avec la référence « conte » : 0.44 / 0.46 (ancienne voix : 0.11 / 0.20)
+    "conte":    dict(voice=UPMC, speaker=1, length_scale=0.85, noise_scale=0.75, noise_w=0.9,
+                     shift=1.2, range=1.4, ptempo=1.25, maxpause=0.14, lowpass=8000),
+    # ressemblance avec la référence « Timothée » : 0.48 / 0.50 (ancienne voix : 0.09 / 0.17)
+    "timothee": dict(voice=UPMC, speaker=1, length_scale=0.85, noise_scale=0.75, noise_w=0.9,
+                     shift=0.9, range=1.4, ptempo=1.25, maxpause=0.12, lowpass=8000),
+}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("story"); ap.add_argument("out")
-ap.add_argument("--voice", default=os.environ.get("STORY_VOICE", DEFAULT_VOICE))
+ap.add_argument("--voice", default=os.environ.get("STORY_VOICE"))
 ap.add_argument("--speed", type=float, default=None, help="length_scale (<1 = plus rapide)")
+ap.add_argument("--fit", default=None, help="timeline.json existante dont il faut garder les durées")
 a = ap.parse_args()
 
 story = json.load(open(a.story, encoding="utf-8"))
-meta = story.get("voice", {})
-speed = a.speed or meta.get("length_scale", 0.9)
+meta = dict(story.get("voice", {}))
+prof = PROFILES.get(meta.get("profil", "conte"), PROFILES["conte"])
+for k, v in prof.items(): meta.setdefault(k, v)
+meta.pop("pitch", None); meta.pop("tempo", None)  # anciens réglages rubberband (voix tom) : abandonnés
+speed = a.speed or meta.get("length_scale", 0.85)
 pad = meta.get("pad", 0.12)
-voice = PiperVoice.load(a.voice)
+voice = PiperVoice.load(a.voice or meta["voice"])
 sr = voice.config.sample_rate
+fit = json.load(open(a.fit)) if a.fit else None
 os.makedirs(os.path.join(a.out, "beats"), exist_ok=True)
 
-def voice_fx(x):
-    """Couleur de voix : hauteur (rubberband, formants conservés), passe-bas et de-esser
-    pour enlever le grésillement aigu des voix de synthèse."""
-    f = []
-    if meta.get("pitch", 1.0) != 1.0 or meta.get("tempo", 1.0) != 1.0:
-        f.append(f"rubberband=pitch={meta.get('pitch', 1.0)}:tempo={meta.get('tempo', 1.0)}:formant=preserved")
-    if meta.get("lowpass"): f.append(f"lowpass=f={meta['lowpass']}:poles=2")
-    f.append("deesser=i=0.6:m=0.5:f=0.5")
+def psola(x, shift, rng, tempo):
+    """Hauteur (shift), amplitude de l'intonation autour de la médiane (rng) et débit (tempo),
+    par PSOLA de Praat : formants conservés, pas d'effet « chipmunk »."""
+    import parselmouth
+    from parselmouth.praat import call
+    if shift == 1 and rng == 1 and tempo == 1: return x
+    snd = parselmouth.Sound(x.astype(np.float64), sampling_frequency=sr)
+    man = call(snd, "To Manipulation", 0.01, 75, 450)
+    pt = call(man, "Extract pitch tier")
+    n = call(pt, "Get number of points")
+    pts = [(call(pt, "Get time from index", i + 1), call(pt, "Get value at index", i + 1)) for i in range(n)]
+    if pts:
+        med = float(np.median([f for _, f in pts]))
+        call(pt, "Remove points between", 0, snd.duration)
+        for t, f in pts:
+            call(pt, "Add point", t, med * shift * (f / med) ** rng)
+        call([pt, man], "Replace pitch tier")
+    if tempo != 1:
+        dt = call(man, "Extract duration tier"); call(dt, "Add point", 0, 1 / tempo); call([dt, man], "Replace duration tier")
+    return call(man, "Get resynthesis (overlap-add)").values[0].astype(np.float32)
+
+def ff(x, f):
     r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", ",".join(f),
                         "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32)
+
+def voice_fx(x):
+    """Raccourcit les pauses internes, PSOLA (hauteur/intonation/débit), passe-bas et de-esser
+    pour enlever le grésillement aigu des voix de synthèse."""
+    if meta.get("maxpause"):
+        x = ff(x, [f"silenceremove=stop_periods=-1:stop_duration={meta['maxpause']}:stop_threshold=-40dB"])
+    x = psola(x, meta.get("shift", 1.0), meta.get("range", 1.0), meta.get("ptempo", 1.0))
+    f = []
+    if meta.get("lowpass"): f.append(f"lowpass=f={meta['lowpass']}:poles=2")
+    f.append("deesser=i=0.6:m=0.5:f=0.5")
+    return ff(x, f)
 
 def trim(x, thr=0.012):
     idx = np.where(np.abs(x) > thr)[0]
@@ -47,11 +90,16 @@ for i, b in enumerate(story["beats"]):
     say = (b.get("say") or "").replace("*", "").strip()
     audio = np.zeros(0, dtype=np.float32)
     if say:
-        cfg = SynthesisConfig(length_scale=b.get("length_scale", speed), noise_scale=0.6, noise_w_scale=0.7,
-                              speaker_id=meta.get("speaker"))
+        cfg = SynthesisConfig(length_scale=b.get("length_scale", speed), noise_scale=meta.get("noise_scale", 0.6),
+                              noise_w_scale=meta.get("noise_w", 0.7), speaker_id=meta.get("speaker"))
         parts = [np.frombuffer(c.audio_int16_bytes, dtype=np.int16).astype(np.float32) / 32768 for c in voice.synthesize(say, syn_config=cfg)]
         audio = trim(voice_fx(np.concatenate(parts))) if parts else audio
     dur = max(b.get("min", meta.get("min", 0.85)), len(audio) / sr + pad) + b.get("hold", 0.0)
+    if fit:
+        # même durée de beat, et voix calée sur la durée d'origine pour que les sous-titres mot à mot restent synchro
+        dur = fit[i]["dur"]; target = min(fit[i]["voice"], dur - 0.06)
+        if len(audio) and target > 0.2:
+            audio = ff(audio, [f"atempo={min(2.0, max(0.8, len(audio) / sr / target)):.4f}"])
     p = os.path.join(a.out, "beats", f"{i:03d}.wav")
     with wave.open(p, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)

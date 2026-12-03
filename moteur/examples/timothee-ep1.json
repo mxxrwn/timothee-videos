@@ -1,107 +1,1434 @@
 {
  "title": "Timothée — Épisode 1 : Tim-boule",
  "chip": "TIMOTHÉE · ÉPISODE 1",
- "voice": { "length_scale": 0.8, "pad": 0.04, "min": 0.6, "pitch": 1.16, "lowpass": 7000, "tempo": 1.21 },
+ "voice": {
+  "pad": 0.04,
+  "min": 0.6,
+  "profil": "timothee"
+ },
  "beats": [
-  { "say": "Lui, au sol, c'est Kylian. Le caïd du collège.", "cap": "LUI, AU SOL : *KYLIAN*", "hl": "p", "scene": "gym", "mats": true, "hero": true, "tim": false, "tint": "#ff7a3c", "chip": "DANS 30 JOURS",
-   "kylian": { "x": 300, "y": 1720, "pose": "floor", "mood": "shock", "tilt": 12, "look": [0.8, -0.6], "hands": { "L": [-170, -230], "R": [170, -230] } },
-   "shot": { "x": 520, "y": 1180, "z": 1.05 }, "sfx": ["thud"], "shake": 0.8,
-   "tags": [ { "k": "kylian", "v": "au tapis", "c": "p", "at": [70, 300], "to": [300, 1500], "delay": 0.4 } ] },
-  { "say": "Et celui qui l'a mis là...", "cap": "ET CELUI QUI L'A MIS LÀ...", "scene": "gym", "mats": true, "hero": true, "tim": false, "tint": "#ff7a3c", "chip": "DANS 30 JOURS",
-   "kylian": { "x": 300, "y": 1720, "pose": "floor", "mood": "shock", "tilt": 12, "look": [0.8, -0.6], "hands": { "L": [-170, -230], "R": [170, -230] } },
-   "shot": { "x": 620, "y": 1050, "z": 1.6 }, "push": 0.12, "sfx": [["heart", 0.1]] },
-  { "say": "tu vas jamais deviner.", "cap": "TU VAS *JAMAIS* DEVINER", "scene": "gym", "mats": true, "hero": true, "tim": false, "tint": "#ff7a3c", "chip": "DANS 30 JOURS",
-   "kylian": { "x": 300, "y": 1720, "pose": "floor", "mood": "shock", "tilt": 12, "look": [0.8, -0.6], "hands": { "L": [-170, -230], "R": [170, -230] } },
-   "shot": { "x": 620, "y": 980, "z": 2.0 }, "push": 0.1 },
-  { "say": "Retour trente jours en arrière.", "cap": "*30 JOURS* AVANT", "scene": "toilet", "cut": true, "rewind": true, "chip": "30 JOURS AVANT", "shot": { "x": 540, "y": 1100, "z": 1.3 } },
-
-  { "say": "Voici Timothée. Il mange ici.", "cap": "TIMOTHÉE MANGE *ICI*", "scene": "toilet", "cut": true, "shot": { "x": 540, "y": 1090, "z": 1.9 } },
-  { "say": "Tous les midis. Sur un trône. Mais pas celui d'un roi.", "cap": "SUR UN *TRÔNE*... PAS CELUI D'UN ROI", "scene": "toilet", "shot": { "x": 540, "y": 1250, "z": 1.35 },
-   "tags": [ { "k": "royauté", "v": "0 %", "c": "y", "at": [620, 360], "to": [540, 1400], "delay": 0.8 } ] },
-  { "say": "Parce qu'à la cantine, tout le monde regarde son plateau.", "cap": "À LA CANTINE, ON *REGARDE SON PLATEAU*", "scene": "cantine", "cut": true, "shot": { "x": 540, "y": 1250, "z": 1.15 },
-   "tim": { "mood": "verysad", "look": [0, 0.6] },
-   "tags": [ { "k": "remarques par repas", "v": "14", "c": "r", "at": [620, 330], "to": [560, 1150] } ] },
-  { "say": "Quatorze ans. Le plus gentil de la quatrième B.", "cap": "LE PLUS *GENTIL* DE LA 4E B", "hl": "g", "scene": "hallway", "cut": true, "shot": { "x": 540, "y": 1100, "z": 1.6 }, "tim": { "mood": "happy" },
-   "tags": [ { "k": "méchanceté", "v": "0 %", "c": "g", "at": [70, 330], "to": [470, 960] } ] },
-  { "say": "Son seul problème, pour les autres : il est gros.", "cap": "POUR LES AUTRES : *IL EST GROS*", "hl": "p", "scene": "hallway", "shot": { "x": 540, "y": 1250, "z": 1.1 }, "tim": { "mood": "sad", "look": [0, 0.5] },
-   "tags": [ { "k": "taille de sweat", "v": "XXL", "c": "y", "at": [690, 330], "to": [650, 1350] } ] },
-  { "say": "Et lui, au fond ? Retiens-le. On y revient.", "cap": "ET LUI, AU FOND ? *RETIENS-LE*", "hl": "o", "scene": "hallway", "shot": { "x": 760, "y": 1080, "z": 1.7 }, "tim": { "mood": "neutral", "look": [0.6, 0] },
-   "mystery": { "x": 900, "y": 1330, "s": 0.6, "z": -350 }, "sfx": [["heart", 0.2]],
-   "tags": [ { "k": "niveau louche", "v": "100 %", "c": "o", "at": [80, 330], "to": [880, 890], "delay": 0.3 } ] },
-
-  { "say": "Puis il y a eu ce cours de sport.", "cap": "PUIS, CE *COURS DE SPORT*", "scene": "gym", "cut": true, "kylian": true, "shot": { "x": 540, "y": 1150, "z": 1.0 }, "tim": { "mood": "neutral", "look": [0.6, 0] } },
-  { "say": "Le ballon arrive.", "cap": "LE BALLON *ARRIVE*", "scene": "gym", "act": "hit", "shot": { "x": 400, "y": 1150, "z": 1.35 }, "sfx": [["boing", 0.5]], "shake": 1, "min": 0.9 },
-  { "say": "Timothée l'arrête. Avec son visage.", "cap": "IL L'ARRÊTE... *AVEC SON VISAGE*", "scene": "gym", "cut": true, "shot": { "x": 360, "y": 1500, "z": 1.5 }, "sfx": ["thud"], "shake": 0.6,
-   "tim": { "pose": "floor", "mood": "hurt", "glassesAskew": true, "tilt": -10, "hands": { "L": [-170, -240], "R": [170, -240] } },
-   "tags": [ { "k": "lunettes", "v": "de travers", "c": "y", "at": [620, 330], "to": [360, 1240] }, { "k": "dignité", "v": "-100", "c": "r", "at": [70, 520], "to": [330, 1300], "delay": 0.7 } ] },
-  { "say": "Kylian a rigolé. Toute la classe aussi.", "cap": "*KYLIAN* RIGOLE. LA CLASSE AUSSI", "hl": "p", "scene": "gym", "act": "laugh", "crowd": "laugh", "kylian": true, "shot": { "x": 600, "y": 1200, "z": 1.1 },
-   "tim": { "pose": "floor", "mood": "verysad", "glassesAskew": true, "hands": { "L": [-170, -240], "R": [170, -240] } },
-   "tags": [ { "k": "kylian", "v": "le caïd", "c": "p", "at": [80, 300], "to": [790, 900] } ] },
-  { "say": "Kylian. Un mètre quatre-vingt. Cerveau : en cours de chargement.", "cap": "KYLIAN. CERVEAU : *CHARGEMENT...*", "hl": "b", "scene": "gym", "act": "laugh", "kylian": true, "shot": { "x": 830, "y": 1050, "z": 1.7 },
-   "tim": { "pose": "floor", "mood": "verysad", "glassesAskew": true, "hands": { "L": [-170, -240], "R": [170, -240] } },
-   "tags": [ { "k": "taille", "v": "1m80", "c": "g", "at": [70, 300], "to": [700, 1300] }, { "k": "cerveau", "v": "3 % chargé", "c": "b", "at": [70, 470], "to": [830, 880], "delay": 0.9 } ] },
-  { "say": "Il rigole de tout. Sauf de ses notes.", "cap": "SAUF DE SES *NOTES*", "hl": "p", "scene": "gym", "kylian": { "mood": "shock", "look": [0, 0.6], "hands": { "L": [-130, -300], "R": [130, -300] } }, "shot": { "x": 830, "y": 1080, "z": 1.7 },
-   "tim": { "pose": "floor", "mood": "verysad", "glassesAskew": true, "hands": { "L": [-170, -240], "R": [170, -240] } },
-   "tags": [ { "k": "moyenne de kylian", "v": "6,2 / 20", "c": "r", "at": [70, 320], "to": [800, 1300], "delay": 0.4 } ] },
-
-  { "say": "Le soir même : un groupe. Sans lui.", "cap": "UN GROUPE... *SANS LUI*", "hl": "p", "scene": "chat", "sfx": ["ding"],
-   "ui": { "type": "chat", "title": "4e B (sans Tim)", "sub": "26 membres", "initial": "4", "avatarColor": "#FF5FA2", "animateFrom": 0, "msgs": [ { "name": "Kylian", "text": "vous avez vu le gros tomber 💀" } ] },
-   "tags": [ { "k": "membres", "v": "26", "c": "y", "ui": true, "at": [640, 120], "to": [420, 300], "delay": 0.4 } ] },
-  { "say": "Mais tout le monde parle de lui.", "cap": "MAIS ILS PARLENT *DE LUI*", "scene": "chat", "sfx": ["ding", ["ding", 0.35], ["ding", 0.7]],
-   "ui": { "type": "chat", "title": "4e B (sans Tim)", "sub": "26 membres", "initial": "4", "avatarColor": "#FF5FA2", "animateFrom": 1,
-           "msgs": [ { "name": "Kylian", "text": "vous avez vu le gros tomber 💀" }, { "name": "Sacha", "text": "le sol a tremblé mdrrr 😭", "color": "#FFD7A8" }, { "name": "Léa", "text": "il prend 2 places dans le bus", "color": "#C9F2B5" }, { "name": "Kylian", "text": "il sert à rien ce mec" } ] } },
-  { "say": "Son nouveau surnom : Tim-boule.", "cap": "« *TIM-BOULE* »", "hl": "p", "scene": "chat", "sfx": [["ding", 0.2]],
-   "ui": { "type": "chat", "title": "4e B (sans Tim)", "sub": "26 membres", "initial": "4", "avatarColor": "#FF5FA2", "animateFrom": 4,
-           "msgs": [ { "name": "Kylian", "text": "vous avez vu le gros tomber 💀" }, { "name": "Sacha", "text": "le sol a tremblé mdrrr 😭", "color": "#FFD7A8" }, { "name": "Léa", "text": "il prend 2 places dans le bus", "color": "#C9F2B5" }, { "name": "Kylian", "text": "il sert à rien ce mec" }, { "name": "Kylian", "text": "on l'appelle TIM-BOULE 😂" } ] } },
-
-  { "say": "Bousculé contre les casiers.", "cap": "BOUSCULÉ *CONTRE LES CASIERS*", "hl": "r", "scene": "hallway", "cut": true, "kylian": true, "act": "shove", "shake": 1.2, "shot": { "x": 540, "y": 1250, "z": 1.05 }, "sfx": [["thud", 0.25]], "tim": { "mood": "sad", "look": [0.5, 0] },
-   "tags": [ { "k": "casiers percutés", "v": "12", "c": "r", "at": [620, 330], "delay": 0.6 } ] },
-  { "say": "Son sac, à la poubelle.", "cap": "SON SAC À LA *POUBELLE*", "scene": "trash", "shot": { "x": 540, "y": 1100, "z": 1.1 }, "sfx": [["thud", 0.15]],
-   "tags": [ { "k": "fois ce mois-ci", "v": "9", "c": "r", "at": [620, 300], "to": [640, 820] } ] },
-  { "say": "Des insultes, quand il passe.", "cap": "DES *INSULTES* QUAND IL PASSE", "hl": "p", "scene": "hallway", "crowd": "insult", "words": ["LE GROS", "TIM-BOULE", "LA HONTE", "BOUFFON"], "shot": { "x": 540, "y": 1250, "z": 1.05 }, "tim": { "mood": "verysad", "look": [0, 0.6] } },
-  { "say": "Kylian appelle ça : de l'humour.", "cap": "KYLIAN APPELLE ÇA *DE L'HUMOUR*", "scene": "hallway", "kylian": true, "act": "laugh", "shot": { "x": 700, "y": 1150, "z": 1.5 }, "tim": { "mood": "verysad", "look": [0.6, 0.3] },
-   "tags": [ { "k": "drôle pour", "v": "lui seul", "c": "y", "at": [70, 330], "to": [800, 980] } ] },
-  { "say": "À la cantine, une seule personne lui parle.", "cap": "UNE SEULE PERSONNE *LUI PARLE*", "scene": "cantine", "cut": true, "lady": true, "shot": { "x": 540, "y": 1100, "z": 1.3 }, "push": 0.08 },
-  { "say": "La dame de la cantine. Pour dire : suivant.", "cap": "« *SUIVANT* »", "hl": "y", "scene": "cantine", "lady": { "mood": "neutral", "look": [0.3, 0] }, "bubble": "SUIVANT !", "shot": { "x": 560, "y": 1030, "z": 1.8 },
-   "tags": [ { "k": "conversation", "v": "1 mot", "c": "y", "at": [70, 330], "to": [540, 1080], "delay": 0.8 } ] },
-  { "say": "Et le mec en capuche ? Encore là.", "cap": "LE MEC EN CAPUCHE ? *ENCORE LÀ*", "hl": "o", "scene": "cantine", "cut": true, "shot": { "x": 700, "y": 1150, "z": 1.35 }, "tim": { "mood": "sad", "look": [0.7, 0] },
-   "mystery": { "x": 930, "y": 1300, "s": 0.62, "z": -300 }, "sfx": [["heart", 0.1]],
-   "tags": [ { "k": "vu", "v": "3 fois", "c": "o", "at": [70, 330], "to": [930, 880], "delay": 0.3 } ] },
-
-  { "say": "Le soir, il ne dort plus.", "cap": "LE SOIR, IL *NE DORT PLUS*", "scene": "bedroom", "cut": true, "zzz": true, "shot": { "x": 540, "y": 1050, "z": 1.3 },
-   "tim": { "mood": "sad", "prop": null, "look": [0.6, -0.4], "hands": { "L": [-70, -280], "R": [70, -280] } },
-   "tags": [ { "k": "sommeil", "v": "4 h / nuit", "c": "b", "at": [70, 300], "to": [470, 1000] } ] },
-  { "say": "Il a essayé une pompe. La pompe a gagné.", "cap": "LA POMPE *A GAGNÉ*", "hl": "p", "scene": "bedroom", "shake": 0.8, "sfx": [["thud", 0.9]], "shot": { "x": 540, "y": 1050, "z": 1.8 },
-   "tim": { "mood": "hurt", "prop": null, "glassesAskew": true, "tilt": -12, "hands": { "L": [-90, -270], "R": [90, -270] } },
-   "tags": [ { "k": "pompes réussies", "v": "0", "c": "r", "at": [620, 330], "to": [560, 1150], "delay": 0.3 } ] },
-  { "say": "Et à sa mère, il répond toujours : ça va.", "cap": "À SA MÈRE : « *ÇA VA* »", "hl": "b", "scene": "chat", "sfx": [["ding", 0.2], ["pop", 1.2]],
-   "ui": { "type": "chat", "title": "Maman ❤️", "sub": "en ligne", "initial": "M", "avatarColor": "#4FA3A5", "animateFrom": 0,
-           "msgs": [ { "name": "Maman", "text": "ça s'est bien passé aujourd'hui mon cœur ?", "color": "#FFD7A8" }, { "me": true, "text": "ça va", "seen": "Vu" } ] },
-   "tags": [ { "k": "vrai ?", "v": "non", "c": "r", "ui": true, "at": [180, 860], "to": [840, 560], "delay": 1.3 } ] },
-  { "say": "Mais ce soir, il en a marre.", "cap": "CE SOIR, IL EN A *MARRE*", "hl": "r", "scene": "bedroom", "cut": true, "shake": 0.5, "shot": { "x": 540, "y": 1040, "z": 1.8 },
-   "tim": { "mood": "determined", "prop": null, "look": [0, 0], "hands": { "L": [-120, -330], "R": [120, -330] } },
-   "tags": [ { "k": "patience", "v": "épuisée", "c": "r", "at": [620, 330], "to": [600, 960], "delay": 0.4 } ] },
-
-  { "say": "Le lendemain, le mec en capuche l'attend devant son casier.", "cap": "LE MEC EN CAPUCHE *L'ATTEND*", "hl": "o", "scene": "hallway", "cut": true, "coach": "hood", "shot": { "x": 680, "y": 1150, "z": 1.25 }, "push": 0.1, "sfx": [["heart", 0.1], ["heart", 1.1]],
-   "tim": { "x": 380, "mood": "shock", "look": [0.8, -0.2] } },
-  { "say": "Il enlève sa capuche...", "cap": "IL ENLÈVE SA CAPUCHE...", "scene": "hallway", "coach": "hood", "shot": { "x": 830, "y": 1000, "z": 2.0 }, "push": 0.12, "tim": { "x": 380, "mood": "shock", "look": [0.8, -0.2] } },
-  { "say": "C'est le nouveau prof de sport. Et il a tout vu.", "cap": "LE *NOUVEAU PROF DE SPORT*", "hl": "g", "scene": "hallway", "cut": true, "flash": true, "coach": { "mood": "soft", "look": [-0.7, 0.1] }, "shot": { "x": 640, "y": 1150, "z": 1.3 },
-   "tim": { "x": 380, "mood": "shock", "look": [0.8, -0.2] },
-   "tags": [ { "k": "coach malik", "v": "a tout vu", "c": "g", "at": [600, 300], "to": [830, 950], "delay": 0.4 } ] },
-  { "say": "Je peux t'entraîner, petit. Mais c'est toi qui choisis.", "cap": "« JE PEUX *T'ENTRAÎNER* »", "hl": "g", "scene": "hallway", "coach": { "mood": "smirk", "look": [-0.7, 0.1], "hands": { "L": [-200, -420], "R": [112, -212] } }, "shot": { "x": 640, "y": 1100, "z": 1.5 },
-   "tim": { "x": 380, "mood": "soft", "look": [0.8, -0.2] } },
-  { "say": "Pour la première fois, Timothée sourit.", "cap": "POUR LA 1RE FOIS : *IL SOURIT*", "hl": "g", "scene": "bar", "chip": "DEMAIN · JOUR 1",
-   "tim": { "mood": "happy", "prop": null, "look": [0, 0], "hands": { "L": [-90, -280], "R": [90, -280] } },
-   "ui": { "type": "bar", "label": "CONFIANCE", "from": 3, "to": 18, "color": "g", "mood": "happy" } },
-  { "say": "Alors, on commence par quoi ?", "cap": "ON COMMENCE PAR *QUOI* ?", "scene": "choice", "chip": "DEMAIN · JOUR 1", "ui": { "type": "choice", "cards": [] } },
-  { "say": "La muscu,", "cap": "*LA MUSCU*", "scene": "choice", "chip": "DEMAIN · JOUR 1", "sfx": [["pop", 0.05]],
-   "ui": { "type": "choice", "cards": [ { "title": "LA MUSCU", "sub": "devenir costaud", "color": "y", "icon": "haltere", "at": 0 } ] } },
-  { "say": "ou la boxe ?", "cap": "OU *LA BOXE* ?", "hl": "p", "scene": "choice", "chip": "DEMAIN · JOUR 1", "sfx": [["pop", 0.05]],
-   "ui": { "type": "choice", "cards": [ { "title": "LA MUSCU", "sub": "devenir costaud", "color": "y", "icon": "haltere", "at": -1 }, { "title": "LA BOXE", "sub": "prendre confiance", "color": "p", "icon": "gant", "at": 0 } ] } },
-  { "say": "Choisis en commentaire. Et dans trente jours, tu sauras qui a mis Kylian au sol.", "cap": "DANS 30 JOURS : *QUI* ?", "hl": "o", "scene": "gym", "cut": true, "mats": true, "hero": true, "tim": false, "tint": "#ff7a3c", "chip": "COMMENTE ↓",
-   "kylian": { "x": 300, "y": 1720, "pose": "floor", "mood": "shock", "tilt": 12, "look": [0.8, -0.6], "hands": { "L": [-170, -230], "R": [170, -230] } },
-   "shot": { "x": 560, "y": 1150, "z": 1.1 } },
-  { "say": "Et si toi, tu vis ça : appelle le trente dix-huit. Gratuit, anonyme, confidentiel.", "cap": "APPELLE LE *3018*", "hl": "p", "scene": "end", "chip": "", "hold": 0.8,
-   "ui": { "type": "end", "head": "VICTIME OU TÉMOIN ?", "big": "3018", "lines": ["Gratuit · anonyme · confidentiel", "7j/7 · de 9 h à 23 h", "Appli 3018 · 3018.fr"], "foot": "Parles-en. Tu n'es pas seul." } }
+  {
+   "say": "Lui, au sol, c'est Kylian. Le caïd du collège.",
+   "cap": "LUI, AU SOL : *KYLIAN*",
+   "hl": "p",
+   "scene": "gym",
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "DANS 30 JOURS",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 520,
+    "y": 1180,
+    "z": 1.05
+   },
+   "sfx": [
+    "thud"
+   ],
+   "shake": 0.8,
+   "tags": [
+    {
+     "k": "kylian",
+     "v": "au tapis",
+     "c": "p",
+     "at": [
+      70,
+      300
+     ],
+     "to": [
+      300,
+      1500
+     ],
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Et celui qui l'a mis là...",
+   "cap": "ET CELUI QUI L'A MIS LÀ...",
+   "scene": "gym",
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "DANS 30 JOURS",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 620,
+    "y": 1050,
+    "z": 1.6
+   },
+   "push": 0.12,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "tu vas jamais deviner.",
+   "cap": "TU VAS *JAMAIS* DEVINER",
+   "scene": "gym",
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "DANS 30 JOURS",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 620,
+    "y": 980,
+    "z": 2.0
+   },
+   "push": 0.1
+  },
+  {
+   "say": "Retour trente jours en arrière.",
+   "cap": "*30 JOURS* AVANT",
+   "scene": "toilet",
+   "cut": true,
+   "rewind": true,
+   "chip": "30 JOURS AVANT",
+   "shot": {
+    "x": 540,
+    "y": 1100,
+    "z": 1.3
+   }
+  },
+  {
+   "say": "Voici Timothée. Il mange ici.",
+   "cap": "TIMOTHÉE MANGE *ICI*",
+   "scene": "toilet",
+   "cut": true,
+   "shot": {
+    "x": 540,
+    "y": 1090,
+    "z": 1.9
+   }
+  },
+  {
+   "say": "Tous les midis. Sur un trône. Mais pas celui d'un roi.",
+   "cap": "SUR UN *TRÔNE*... PAS CELUI D'UN ROI",
+   "scene": "toilet",
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.35
+   },
+   "tags": [
+    {
+     "k": "royauté",
+     "v": "0 %",
+     "c": "y",
+     "at": [
+      620,
+      360
+     ],
+     "to": [
+      540,
+      1400
+     ],
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "say": "Parce qu'à la cantine, tout le monde regarde son plateau.",
+   "cap": "À LA CANTINE, ON *REGARDE SON PLATEAU*",
+   "scene": "cantine",
+   "cut": true,
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.15
+   },
+   "tim": {
+    "mood": "verysad",
+    "look": [
+     0,
+     0.6
+    ]
+   },
+   "tags": [
+    {
+     "k": "remarques par repas",
+     "v": "14",
+     "c": "r",
+     "at": [
+      620,
+      330
+     ],
+     "to": [
+      560,
+      1150
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Quatorze ans. Le plus gentil de la quatrième B.",
+   "cap": "LE PLUS *GENTIL* DE LA 4E B",
+   "hl": "g",
+   "scene": "hallway",
+   "cut": true,
+   "shot": {
+    "x": 540,
+    "y": 1100,
+    "z": 1.6
+   },
+   "tim": {
+    "mood": "happy"
+   },
+   "tags": [
+    {
+     "k": "méchanceté",
+     "v": "0 %",
+     "c": "g",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      470,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Son seul problème, pour les autres : il est gros.",
+   "cap": "POUR LES AUTRES : *IL EST GROS*",
+   "hl": "p",
+   "scene": "hallway",
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.1
+   },
+   "tim": {
+    "mood": "sad",
+    "look": [
+     0,
+     0.5
+    ]
+   },
+   "tags": [
+    {
+     "k": "taille de sweat",
+     "v": "XXL",
+     "c": "y",
+     "at": [
+      690,
+      330
+     ],
+     "to": [
+      650,
+      1350
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Et lui, au fond ? Retiens-le. On y revient.",
+   "cap": "ET LUI, AU FOND ? *RETIENS-LE*",
+   "hl": "o",
+   "scene": "hallway",
+   "shot": {
+    "x": 760,
+    "y": 1080,
+    "z": 1.7
+   },
+   "tim": {
+    "mood": "neutral",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "mystery": {
+    "x": 900,
+    "y": 1330,
+    "s": 0.6,
+    "z": -350
+   },
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "tags": [
+    {
+     "k": "niveau louche",
+     "v": "100 %",
+     "c": "o",
+     "at": [
+      80,
+      330
+     ],
+     "to": [
+      880,
+      890
+     ],
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Puis il y a eu ce cours de sport.",
+   "cap": "PUIS, CE *COURS DE SPORT*",
+   "scene": "gym",
+   "cut": true,
+   "kylian": true,
+   "shot": {
+    "x": 540,
+    "y": 1150,
+    "z": 1.0
+   },
+   "tim": {
+    "mood": "neutral",
+    "look": [
+     0.6,
+     0
+    ]
+   }
+  },
+  {
+   "say": "Le ballon arrive.",
+   "cap": "LE BALLON *ARRIVE*",
+   "scene": "gym",
+   "act": "hit",
+   "shot": {
+    "x": 400,
+    "y": 1150,
+    "z": 1.35
+   },
+   "sfx": [
+    [
+     "boing",
+     0.5
+    ]
+   ],
+   "shake": 1,
+   "min": 0.9
+  },
+  {
+   "say": "Timothée l'arrête. Avec son visage.",
+   "cap": "IL L'ARRÊTE... *AVEC SON VISAGE*",
+   "scene": "gym",
+   "cut": true,
+   "shot": {
+    "x": 360,
+    "y": 1500,
+    "z": 1.5
+   },
+   "sfx": [
+    "thud"
+   ],
+   "shake": 0.6,
+   "tim": {
+    "pose": "floor",
+    "mood": "hurt",
+    "glassesAskew": true,
+    "tilt": -10,
+    "hands": {
+     "L": [
+      -170,
+      -240
+     ],
+     "R": [
+      170,
+      -240
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "lunettes",
+     "v": "de travers",
+     "c": "y",
+     "at": [
+      620,
+      330
+     ],
+     "to": [
+      360,
+      1240
+     ]
+    },
+    {
+     "k": "dignité",
+     "v": "-100",
+     "c": "r",
+     "at": [
+      70,
+      520
+     ],
+     "to": [
+      330,
+      1300
+     ],
+     "delay": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Kylian a rigolé. Toute la classe aussi.",
+   "cap": "*KYLIAN* RIGOLE. LA CLASSE AUSSI",
+   "hl": "p",
+   "scene": "gym",
+   "act": "laugh",
+   "crowd": "laugh",
+   "kylian": true,
+   "shot": {
+    "x": 600,
+    "y": 1200,
+    "z": 1.1
+   },
+   "tim": {
+    "pose": "floor",
+    "mood": "verysad",
+    "glassesAskew": true,
+    "hands": {
+     "L": [
+      -170,
+      -240
+     ],
+     "R": [
+      170,
+      -240
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "kylian",
+     "v": "le caïd",
+     "c": "p",
+     "at": [
+      80,
+      300
+     ],
+     "to": [
+      790,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Kylian. Un mètre quatre-vingt. Cerveau : en cours de chargement.",
+   "cap": "KYLIAN. CERVEAU : *CHARGEMENT...*",
+   "hl": "b",
+   "scene": "gym",
+   "act": "laugh",
+   "kylian": true,
+   "shot": {
+    "x": 830,
+    "y": 1050,
+    "z": 1.7
+   },
+   "tim": {
+    "pose": "floor",
+    "mood": "verysad",
+    "glassesAskew": true,
+    "hands": {
+     "L": [
+      -170,
+      -240
+     ],
+     "R": [
+      170,
+      -240
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "taille",
+     "v": "1m80",
+     "c": "g",
+     "at": [
+      70,
+      300
+     ],
+     "to": [
+      700,
+      1300
+     ]
+    },
+    {
+     "k": "cerveau",
+     "v": "3 % chargé",
+     "c": "b",
+     "at": [
+      70,
+      470
+     ],
+     "to": [
+      830,
+      880
+     ],
+     "delay": 0.9
+    }
+   ]
+  },
+  {
+   "say": "Il rigole de tout. Sauf de ses notes.",
+   "cap": "SAUF DE SES *NOTES*",
+   "hl": "p",
+   "scene": "gym",
+   "kylian": {
+    "mood": "shock",
+    "look": [
+     0,
+     0.6
+    ],
+    "hands": {
+     "L": [
+      -130,
+      -300
+     ],
+     "R": [
+      130,
+      -300
+     ]
+    }
+   },
+   "shot": {
+    "x": 830,
+    "y": 1080,
+    "z": 1.7
+   },
+   "tim": {
+    "pose": "floor",
+    "mood": "verysad",
+    "glassesAskew": true,
+    "hands": {
+     "L": [
+      -170,
+      -240
+     ],
+     "R": [
+      170,
+      -240
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "moyenne de kylian",
+     "v": "6,2 / 20",
+     "c": "r",
+     "at": [
+      70,
+      320
+     ],
+     "to": [
+      800,
+      1300
+     ],
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Le soir même : un groupe. Sans lui.",
+   "cap": "UN GROUPE... *SANS LUI*",
+   "hl": "p",
+   "scene": "chat",
+   "sfx": [
+    "ding"
+   ],
+   "ui": {
+    "type": "chat",
+    "title": "4e B (sans Tim)",
+    "sub": "26 membres",
+    "initial": "4",
+    "avatarColor": "#FF5FA2",
+    "animateFrom": 0,
+    "msgs": [
+     {
+      "name": "Kylian",
+      "text": "vous avez vu le gros tomber 💀"
+     }
+    ]
+   },
+   "tags": [
+    {
+     "k": "membres",
+     "v": "26",
+     "c": "y",
+     "ui": true,
+     "at": [
+      640,
+      120
+     ],
+     "to": [
+      420,
+      300
+     ],
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Mais tout le monde parle de lui.",
+   "cap": "MAIS ILS PARLENT *DE LUI*",
+   "scene": "chat",
+   "sfx": [
+    "ding",
+    [
+     "ding",
+     0.35
+    ],
+    [
+     "ding",
+     0.7
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "title": "4e B (sans Tim)",
+    "sub": "26 membres",
+    "initial": "4",
+    "avatarColor": "#FF5FA2",
+    "animateFrom": 1,
+    "msgs": [
+     {
+      "name": "Kylian",
+      "text": "vous avez vu le gros tomber 💀"
+     },
+     {
+      "name": "Sacha",
+      "text": "le sol a tremblé mdrrr 😭",
+      "color": "#FFD7A8"
+     },
+     {
+      "name": "Léa",
+      "text": "il prend 2 places dans le bus",
+      "color": "#C9F2B5"
+     },
+     {
+      "name": "Kylian",
+      "text": "il sert à rien ce mec"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Son nouveau surnom : Tim-boule.",
+   "cap": "« *TIM-BOULE* »",
+   "hl": "p",
+   "scene": "chat",
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "title": "4e B (sans Tim)",
+    "sub": "26 membres",
+    "initial": "4",
+    "avatarColor": "#FF5FA2",
+    "animateFrom": 4,
+    "msgs": [
+     {
+      "name": "Kylian",
+      "text": "vous avez vu le gros tomber 💀"
+     },
+     {
+      "name": "Sacha",
+      "text": "le sol a tremblé mdrrr 😭",
+      "color": "#FFD7A8"
+     },
+     {
+      "name": "Léa",
+      "text": "il prend 2 places dans le bus",
+      "color": "#C9F2B5"
+     },
+     {
+      "name": "Kylian",
+      "text": "il sert à rien ce mec"
+     },
+     {
+      "name": "Kylian",
+      "text": "on l'appelle TIM-BOULE 😂"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Bousculé contre les casiers.",
+   "cap": "BOUSCULÉ *CONTRE LES CASIERS*",
+   "hl": "r",
+   "scene": "hallway",
+   "cut": true,
+   "kylian": true,
+   "act": "shove",
+   "shake": 1.2,
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.05
+   },
+   "sfx": [
+    [
+     "thud",
+     0.25
+    ]
+   ],
+   "tim": {
+    "mood": "sad",
+    "look": [
+     0.5,
+     0
+    ]
+   },
+   "tags": [
+    {
+     "k": "casiers percutés",
+     "v": "12",
+     "c": "r",
+     "at": [
+      620,
+      330
+     ],
+     "delay": 0.6
+    }
+   ]
+  },
+  {
+   "say": "Son sac, à la poubelle.",
+   "cap": "SON SAC À LA *POUBELLE*",
+   "scene": "trash",
+   "shot": {
+    "x": 540,
+    "y": 1100,
+    "z": 1.1
+   },
+   "sfx": [
+    [
+     "thud",
+     0.15
+    ]
+   ],
+   "tags": [
+    {
+     "k": "fois ce mois-ci",
+     "v": "9",
+     "c": "r",
+     "at": [
+      620,
+      300
+     ],
+     "to": [
+      640,
+      820
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Des insultes, quand il passe.",
+   "cap": "DES *INSULTES* QUAND IL PASSE",
+   "hl": "p",
+   "scene": "hallway",
+   "crowd": "insult",
+   "words": [
+    "LE GROS",
+    "TIM-BOULE",
+    "LA HONTE",
+    "BOUFFON"
+   ],
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.05
+   },
+   "tim": {
+    "mood": "verysad",
+    "look": [
+     0,
+     0.6
+    ]
+   }
+  },
+  {
+   "say": "Kylian appelle ça : de l'humour.",
+   "cap": "KYLIAN APPELLE ÇA *DE L'HUMOUR*",
+   "scene": "hallway",
+   "kylian": true,
+   "act": "laugh",
+   "shot": {
+    "x": 700,
+    "y": 1150,
+    "z": 1.5
+   },
+   "tim": {
+    "mood": "verysad",
+    "look": [
+     0.6,
+     0.3
+    ]
+   },
+   "tags": [
+    {
+     "k": "drôle pour",
+     "v": "lui seul",
+     "c": "y",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      800,
+      980
+     ]
+    }
+   ]
+  },
+  {
+   "say": "À la cantine, une seule personne lui parle.",
+   "cap": "UNE SEULE PERSONNE *LUI PARLE*",
+   "scene": "cantine",
+   "cut": true,
+   "lady": true,
+   "shot": {
+    "x": 540,
+    "y": 1100,
+    "z": 1.3
+   },
+   "push": 0.08
+  },
+  {
+   "say": "La dame de la cantine. Pour dire : suivant.",
+   "cap": "« *SUIVANT* »",
+   "hl": "y",
+   "scene": "cantine",
+   "lady": {
+    "mood": "neutral",
+    "look": [
+     0.3,
+     0
+    ]
+   },
+   "bubble": "SUIVANT !",
+   "shot": {
+    "x": 560,
+    "y": 1030,
+    "z": 1.8
+   },
+   "tags": [
+    {
+     "k": "conversation",
+     "v": "1 mot",
+     "c": "y",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      540,
+      1080
+     ],
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "say": "Et le mec en capuche ? Encore là.",
+   "cap": "LE MEC EN CAPUCHE ? *ENCORE LÀ*",
+   "hl": "o",
+   "scene": "cantine",
+   "cut": true,
+   "shot": {
+    "x": 700,
+    "y": 1150,
+    "z": 1.35
+   },
+   "tim": {
+    "mood": "sad",
+    "look": [
+     0.7,
+     0
+    ]
+   },
+   "mystery": {
+    "x": 930,
+    "y": 1300,
+    "s": 0.62,
+    "z": -300
+   },
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ],
+   "tags": [
+    {
+     "k": "vu",
+     "v": "3 fois",
+     "c": "o",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      930,
+      880
+     ],
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Le soir, il ne dort plus.",
+   "cap": "LE SOIR, IL *NE DORT PLUS*",
+   "scene": "bedroom",
+   "cut": true,
+   "zzz": true,
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.3
+   },
+   "tim": {
+    "mood": "sad",
+    "prop": null,
+    "look": [
+     0.6,
+     -0.4
+    ],
+    "hands": {
+     "L": [
+      -70,
+      -280
+     ],
+     "R": [
+      70,
+      -280
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "sommeil",
+     "v": "4 h / nuit",
+     "c": "b",
+     "at": [
+      70,
+      300
+     ],
+     "to": [
+      470,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Il a essayé une pompe. La pompe a gagné.",
+   "cap": "LA POMPE *A GAGNÉ*",
+   "hl": "p",
+   "scene": "bedroom",
+   "shake": 0.8,
+   "sfx": [
+    [
+     "thud",
+     0.9
+    ]
+   ],
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.8
+   },
+   "tim": {
+    "mood": "hurt",
+    "prop": null,
+    "glassesAskew": true,
+    "tilt": -12,
+    "hands": {
+     "L": [
+      -90,
+      -270
+     ],
+     "R": [
+      90,
+      -270
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "pompes réussies",
+     "v": "0",
+     "c": "r",
+     "at": [
+      620,
+      330
+     ],
+     "to": [
+      560,
+      1150
+     ],
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Et à sa mère, il répond toujours : ça va.",
+   "cap": "À SA MÈRE : « *ÇA VA* »",
+   "hl": "b",
+   "scene": "chat",
+   "sfx": [
+    [
+     "ding",
+     0.2
+    ],
+    [
+     "pop",
+     1.2
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "title": "Maman ❤️",
+    "sub": "en ligne",
+    "initial": "M",
+    "avatarColor": "#4FA3A5",
+    "animateFrom": 0,
+    "msgs": [
+     {
+      "name": "Maman",
+      "text": "ça s'est bien passé aujourd'hui mon cœur ?",
+      "color": "#FFD7A8"
+     },
+     {
+      "me": true,
+      "text": "ça va",
+      "seen": "Vu"
+     }
+    ]
+   },
+   "tags": [
+    {
+     "k": "vrai ?",
+     "v": "non",
+     "c": "r",
+     "ui": true,
+     "at": [
+      180,
+      860
+     ],
+     "to": [
+      840,
+      560
+     ],
+     "delay": 1.3
+    }
+   ]
+  },
+  {
+   "say": "Mais ce soir, il en a marre.",
+   "cap": "CE SOIR, IL EN A *MARRE*",
+   "hl": "r",
+   "scene": "bedroom",
+   "cut": true,
+   "shake": 0.5,
+   "shot": {
+    "x": 540,
+    "y": 1040,
+    "z": 1.8
+   },
+   "tim": {
+    "mood": "determined",
+    "prop": null,
+    "look": [
+     0,
+     0
+    ],
+    "hands": {
+     "L": [
+      -120,
+      -330
+     ],
+     "R": [
+      120,
+      -330
+     ]
+    }
+   },
+   "tags": [
+    {
+     "k": "patience",
+     "v": "épuisée",
+     "c": "r",
+     "at": [
+      620,
+      330
+     ],
+     "to": [
+      600,
+      960
+     ],
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Le lendemain, le mec en capuche l'attend devant son casier.",
+   "cap": "LE MEC EN CAPUCHE *L'ATTEND*",
+   "hl": "o",
+   "scene": "hallway",
+   "cut": true,
+   "coach": "hood",
+   "shot": {
+    "x": 680,
+    "y": 1150,
+    "z": 1.25
+   },
+   "push": 0.1,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ],
+    [
+     "heart",
+     1.1
+    ]
+   ],
+   "tim": {
+    "x": 380,
+    "mood": "shock",
+    "look": [
+     0.8,
+     -0.2
+    ]
+   }
+  },
+  {
+   "say": "Il enlève sa capuche...",
+   "cap": "IL ENLÈVE SA CAPUCHE...",
+   "scene": "hallway",
+   "coach": "hood",
+   "shot": {
+    "x": 830,
+    "y": 1000,
+    "z": 2.0
+   },
+   "push": 0.12,
+   "tim": {
+    "x": 380,
+    "mood": "shock",
+    "look": [
+     0.8,
+     -0.2
+    ]
+   }
+  },
+  {
+   "say": "C'est le nouveau prof de sport. Et il a tout vu.",
+   "cap": "LE *NOUVEAU PROF DE SPORT*",
+   "hl": "g",
+   "scene": "hallway",
+   "cut": true,
+   "flash": true,
+   "coach": {
+    "mood": "soft",
+    "look": [
+     -0.7,
+     0.1
+    ]
+   },
+   "shot": {
+    "x": 640,
+    "y": 1150,
+    "z": 1.3
+   },
+   "tim": {
+    "x": 380,
+    "mood": "shock",
+    "look": [
+     0.8,
+     -0.2
+    ]
+   },
+   "tags": [
+    {
+     "k": "coach malik",
+     "v": "a tout vu",
+     "c": "g",
+     "at": [
+      600,
+      300
+     ],
+     "to": [
+      830,
+      950
+     ],
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Je peux t'entraîner, petit. Mais c'est toi qui choisis.",
+   "cap": "« JE PEUX *T'ENTRAÎNER* »",
+   "hl": "g",
+   "scene": "hallway",
+   "coach": {
+    "mood": "smirk",
+    "look": [
+     -0.7,
+     0.1
+    ],
+    "hands": {
+     "L": [
+      -200,
+      -420
+     ],
+     "R": [
+      112,
+      -212
+     ]
+    }
+   },
+   "shot": {
+    "x": 640,
+    "y": 1100,
+    "z": 1.5
+   },
+   "tim": {
+    "x": 380,
+    "mood": "soft",
+    "look": [
+     0.8,
+     -0.2
+    ]
+   }
+  },
+  {
+   "say": "Pour la première fois, Timothée sourit.",
+   "cap": "POUR LA 1RE FOIS : *IL SOURIT*",
+   "hl": "g",
+   "scene": "bar",
+   "chip": "DEMAIN · JOUR 1",
+   "tim": {
+    "mood": "happy",
+    "prop": null,
+    "look": [
+     0,
+     0
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "ui": {
+    "type": "bar",
+    "label": "CONFIANCE",
+    "from": 3,
+    "to": 18,
+    "color": "g",
+    "mood": "happy"
+   }
+  },
+  {
+   "say": "Alors, on commence par quoi ?",
+   "cap": "ON COMMENCE PAR *QUOI* ?",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 1",
+   "ui": {
+    "type": "choice",
+    "cards": []
+   }
+  },
+  {
+   "say": "La muscu,",
+   "cap": "*LA MUSCU*",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 1",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LA MUSCU",
+      "sub": "devenir costaud",
+      "color": "y",
+      "icon": "haltere",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "say": "ou la boxe ?",
+   "cap": "OU *LA BOXE* ?",
+   "hl": "p",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 1",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LA MUSCU",
+      "sub": "devenir costaud",
+      "color": "y",
+      "icon": "haltere",
+      "at": -1
+     },
+     {
+      "title": "LA BOXE",
+      "sub": "prendre confiance",
+      "color": "p",
+      "icon": "gant",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Choisis en commentaire. Et dans trente jours, tu sauras qui a mis Kylian au sol.",
+   "cap": "DANS 30 JOURS : *QUI* ?",
+   "hl": "o",
+   "scene": "gym",
+   "cut": true,
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "COMMENTE ↓",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.1
+   }
+  },
+  {
+   "say": "Et si toi, tu vis ça : appelle le trente dix-huit. Gratuit, anonyme, confidentiel.",
+   "cap": "APPELLE LE *3018*",
+   "hl": "p",
+   "scene": "end",
+   "chip": "",
+   "hold": 0.8,
+   "ui": {
+    "type": "end",
+    "head": "VICTIME OU TÉMOIN ?",
+    "big": "3018",
+    "lines": [
+     "Gratuit · anonyme · confidentiel",
+     "7j/7 · de 9 h à 23 h",
+     "Appli 3018 · 3018.fr"
+    ],
+    "foot": "Parles-en. Tu n'es pas seul."
+   }
+  }
  ]
 }

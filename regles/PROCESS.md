@@ -1,5 +1,8 @@
 # Fabriquer et programmer une vidéo « Une Seule Règle »
 
+
+> **Voix (03/12/2026)** : bloc `"voice": {"profil": "conte", "pad": 0.06, "min": 0.7}` obligatoire. Ne jamais remettre `pitch`/`tempo`/`length_scale` ni la voix Tom : Marwane l'a jugée mauvaise. Lancer `bash moteur/scripts/setup.sh` avant tout (installe la voix UPMC et praat-parselmouth).
+
 Deux tâches par jour : **~1 h → vidéo de 9 h**, **~13 h → vidéo de 20 h** (heure de Paris).
 
 ## 0. Préparer

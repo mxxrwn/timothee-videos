@@ -1,5 +1,8 @@
 # Fabriquer et programmer un épisode (procédure des tâches automatiques)
 
+
+> **Voix (03/12/2026)** : bloc `"voice": {"profil": "timothee", "pad": 0.06, "min": 0.7}` obligatoire. Ne jamais remettre `pitch`/`tempo`/`length_scale` ni la voix Tom : Marwane l'a jugée mauvaise. Lancer `bash moteur/scripts/setup.sh` avant tout (installe la voix UPMC et praat-parselmouth).
+
 Chaque tâche planifiée fabrique **un** épisode et le programme dans Buffer pour son créneau :
 - tâche de **midi** → épisode de **20 h le jour même** ;
 - tâche de **~0 h 40** → épisode de **9 h le jour même**.
