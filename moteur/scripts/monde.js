@@ -277,7 +277,7 @@ const tmpV = new T.Vector3();
 function render(t) {
   const i = beatAt(t), beat = STORY.beats[i], tl = TL[i], lt = t - tl.start, k = clamp(lt / tl.dur, 0, 1);
   // décor persistant : on hérite des réglages du beat précédent si absents
-  const S = {}; for (let j = 0; j <= i; j++) { const b = STORY.beats[j]; for (const key of ['time', 'lamps', 'clock', 'eyes', 'room', 'windowsLit', 'tomLamp', 'mamieLamp']) if (b[key] !== undefined) S[key] = b[key]; }
+  const S = {}; for (let j = 0; j <= i; j++) { const b = STORY.beats[j]; for (const key of ['time', 'lamps', 'clock', 'eyes', 'room', 'windowsLit', 'tomLamp', 'mamieLamp', 'lampsKeep']) if (b[key] !== undefined) S[key] = b[key]; }
   setTime(S.time || 'day');
   if (S.clock) drawClock(S.clock[0], S.clock[1]);
   // réverbères
@@ -286,8 +286,10 @@ function render(t) {
   for (const L of LAMPS) {
     let v = on ? 1 : 0;
     if (L.special === 'chambre') v = S.room ? 1 : 0;
+    if (S.lampsKeep && L.special && S.lampsKeep.includes(L.special) && (L.special !== 'chambre' || S.room)) v = 1;
+    if (beat.lampsOffSweep && !on && L.special !== 'chambre' && !(S.lampsKeep && S.lampsKeep.includes(L.special))) { const o = beat.lampsOffSweep, d = Math.hypot(L.pos.x - o[0], L.pos.z - o[1]); v = 1 - clamp((lt * (o[2] || 40) - d) / 8, 0, 1); }
     if (beat.blink && (L.special === beat.blink)) { const n = Math.floor(lt / 0.28); v = (n < 6 && n % 2 === 0) ? 0.15 : 1; }
-    if (beat.lampsOnSweep && on) { const d = Math.hypot(L.pos.x - beat.lampsOnSweep[0], L.pos.z - beat.lampsOnSweep[1]); v = clamp((lt * 40 - d) / 8, 0, 1); }
+    if (beat.lampsOnSweep && on) { const d = Math.hypot(L.pos.x - beat.lampsOnSweep[0], L.pos.z - beat.lampsOnSweep[1]); v = clamp((lt * (beat.lampsOnSweep[2] || 40) - d) / 8, 0, 1); }
     L.gm.emissiveIntensity = v * 2.4; L.halo.material.opacity = v * 0.75; L._v = v;
   }
   for (const h of HOUSES) for (const w of h.wins) w.material.emissiveIntensity = S.windowsLit ? (rnd(h.seed + w.id) > 0.3 ? 0.9 : 0) : 0;
@@ -318,16 +320,19 @@ function render(t) {
   for (const s of (beat.chars || [])) { const id = s.id || s.who; seen.add(id); if (!CHARS[id]) CHARS[id] = new Bloc(s); if (s.coatOn !== undefined && CHARS[id].p.coatOn !== s.coatOn) { SC.remove(CHARS[id].g); CHARS[id] = new Bloc(s); } CHARS[id].pose(s, lt); }
   for (const id in CHARS) if (!seen.has(id)) CHARS[id].g.visible = false;
   // l'Allumeur
-  const A = beat.allumeur !== undefined ? beat.allumeur : null;
+  let A = beat.allumeur !== undefined ? beat.allumeur : null;
   if (A) {
     ALL.visible = true; ALL.position.set(A.pos[0], A.pos[1] || 0, A.pos[2]); ALL.rotation.y = A.rot || 0; ALL.scale.setScalar(A.scale || 1);
+    const dm = A.dim2 !== undefined ? lerp(A.dim ?? 1, A.dim2, ease(k)) : (A.dim ?? 1); A = Object.assign({}, A, { dim: dm });
     const fl = 1 + Math.sin(t * 13) * 0.06 + Math.sin(t * 7.3) * 0.05; const blink = A.blink ? (Math.floor(lt / 0.3) % 2 === 0 ? 0.25 : 1) : 1;
-    ALL.userData.gm.emissiveIntensity = 2.4 * fl * blink * (A.dim ?? 1); ALL.userData.halo.material.opacity = 0.85 * fl * blink * (A.dim ?? 1); ALL.userData.flame.scale.setScalar(fl * blink);
+    const dd = Math.min(1, A.dim ?? 1); ALL.userData.gm.color.setRGB(lerp(0.12, 1, dd), lerp(0.12, 0.957, dd), lerp(0.14, 0.784, dd));
+    ALL.userData.gm.emissiveIntensity = 2.4 * fl * blink * (A.dim ?? 1) * dd; ALL.userData.halo.material.opacity = 0.85 * fl * blink * (A.dim ?? 1); ALL.userData.flame.scale.setScalar(fl * blink * Math.max(0.05, dd));
     const arm = A.arms || 'down'; ALL.userData.armL.rotation.z = arm === 'up' ? -2.6 : arm === 'reach' ? -0.4 : 0.15; ALL.userData.armR.rotation.z = arm === 'up' ? 2.6 : -0.15; ALL.userData.armR.rotation.x = arm === 'reach' ? -1.1 : 0;
-    lanternLight.position.set(A.pos[0], (A.pos[1] || 0) + 15.5 * (A.scale || 1), A.pos[2]); lanternLight.intensity = 1600 * blink * (A.dim ?? 1);
+    lanternLight.position.set(A.pos[0], (A.pos[1] || 0) + 15.5 * (A.scale || 1), A.pos[2]); lanternLight.intensity = 1600 * blink * (A.dim ?? 1) * dd;
   } else { ALL.visible = false; lanternLight.intensity = 0; }
   // yeux du Noir
-  const ev = S.eyes || 0; for (const E of EYES) { const tw = Math.sin(t * 2 + E.i) > 0.92 ? 0 : 1; E.s.material.opacity = (typeof ev === 'number' ? ev : ev.o) * tw; E.s.position.z = E.base.z + (typeof ev === 'object' ? (ev.z || 0) * ease(k) : 0); }
+  const ev = S.eyes || 0; for (const E of EYES) { const tw = Math.sin(t * 2 + E.i) > 0.92 ? 0 : 1; E.s.material.opacity = (typeof ev === 'number' ? ev : ev.o) * tw; const esc = (typeof ev === 'object' && ev.s) || 1; E.s.scale.set(1.3 * esc, 0.8 * esc, 1); E.s.position.z = E.base.z + (typeof ev === 'object' ? (ev.z || 0) * ease(k) : 0);
+    if (typeof ev === 'object' && ev.at) { const sp = ev.spread ?? 0.3; E.s.position.x = ev.at[0] + E.base.x * sp; E.s.position.z = ev.at[1] + (E.base.z + 190) * sp + (ev.z || 0) * ease(k); E.s.position.y = E.base.y * (ev.ys ?? 0.7); } else { E.s.position.x = E.base.x; E.s.position.y = E.base.y; } }
   roomLight.intensity = S.room ? 80 : 0;
   R.render(SC, CAM);
   overlay(beat, tl, lt, t);

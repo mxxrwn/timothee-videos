@@ -19,7 +19,45 @@
       "sortie": "2026-12-03T13:22:00+01:00",
       "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-allumeur-p1b/allumeur-p1b.mp4",
       "buffer_post_id": "6b115ab22cb063da83df7c84",
+      "tiktok_video_id": "7715052164149775655",
+      "suite_promise": true,
+      "suite_faite": true,
+      "stats_03_12_20h": {
+        "vues": 395,
+        "duree_moyenne_s": 13.51,
+        "vue_en_entier": 0.0249,
+        "likes": 37,
+        "commentaires": 0,
+        "partages": 1,
+        "retention": {
+          "1s": 0.68,
+          "2s": 0.54,
+          "3s": 0.48,
+          "5s": 0.36,
+          "7s": 0.3,
+          "10s": 0.25,
+          "15s": 0.16,
+          "20s": 0.13,
+          "30s": 0.12,
+          "60s": 0.07,
+          "90s": 0.04
+        }
+      },
+      "lecons": "Grosse perte dans les 10 premières secondes, puis plateau : ceux qui passent 20 s restent. 97 s trop long. 0 commentaire malgré « Partie 2 ? Dis-le en commentaire »."
+    },
+    {
+      "numero": 2,
+      "fichier": "regles/histoires/02-allumeur-p2.json",
+      "titre": "L'Allumeur — Partie 2",
+      "ville_regle": "Quand les réverbères s'allument, on rentre.",
+      "sortie": "2026-12-03T20:45:00+01:00",
+      "creneau_prevu": "2026-12-03T20:00:00+01:00",
+      "note_horaire": "Tâche lancée à 20 h 02, après le créneau : programmée au plus tôt (20 h 45).",
+      "duree_s": 67.4,
+      "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-regle-02/regle-02.mp4",
+      "buffer_post_id": "6b11c28c0f6dbd3205ac5510",
       "tiktok_video_id": null,
+      "adaptations": "Plus court (67 s au lieu de 97), image 1 = rue allumée qui s'éteint en vague, yeux du Noir avant 5 s, appel à commenter un mot précis (« NOÉ »).",
       "suite_promise": true,
       "suite_faite": false
     }
