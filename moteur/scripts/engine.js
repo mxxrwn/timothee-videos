@@ -760,8 +760,10 @@ function render(t) {
   if (beat.tint) over += `<rect width="${W}" height="${H}" fill="${beat.tint}" opacity="0.22"/>`;
   over += chip(beat.chip ?? STORY.chip, lt);
   over += caption(beat.cap, lt, beat.hl);
+  // titre-accroche en haut de l'écran pendant les 3 premières secondes (STORY.hook)
+  if (STORY.hook && t < 3.2) { const k = popScale(t, 0, 0.2); over += `<g transform="translate(540 300) scale(${k})"><rect x="-480" y="-95" width="960" height="190" rx="28" fill="#000" opacity="0.72"/><text y="-12" text-anchor="middle" font-family="Anton" font-size="${STORY.hook.length > 26 ? 60 : 76}" fill="#fff" letter-spacing="1">${esc(STORY.hook.split('|')[0])}</text><text y="68" text-anchor="middle" font-family="Anton" font-size="${STORY.hook.length > 26 ? 60 : 76}" fill="#FFD23F" letter-spacing="1">${esc(STORY.hook.split('|')[1] || '')}</text></g>`; }
   const fl = beat.flash ? Math.max(0, 1 - lt / 0.25) : 0;
-  const fadeIn = i === 0 ? Math.max(0, 1 - t / 0.3) : 0;
+  const fadeIn = 0; // jamais d'image noire au début : la 1re image doit accrocher (la moitié des gens part en 2 s)
   const tot = TL[TL.length - 1].start + TL[TL.length - 1].dur;
   const fadeOut = Math.max(0, (t - (tot - 0.6)) / 0.6);
   const grain = STORY.grain === false ? '' : `<image href="grain.png" x="-100" y="-100" width="1280" height="2120" opacity="0.05" preserveAspectRatio="none"/>`;

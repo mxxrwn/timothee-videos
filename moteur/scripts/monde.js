@@ -262,10 +262,11 @@ function overlay(beat, tl, lt, t) {
     const s = c.k < 1 ? lerp(0.75, 1, ease(c.k)) : 1;
     html += `<div style="position:absolute;left:0;right:0;top:${beat.capY ?? 46}%;text-align:center;transform:scale(${s.toFixed(3)});font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:58px;color:${c.w.hl ? '#3dff5e' : '#ffffff'};-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 5px 10px rgba(0,0,0,.45);letter-spacing:.5px">${c.w.w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`;
   }
+  if (STORY.hook && t < 3.2) html += `<div style="position:absolute;left:40px;right:40px;top:9%;padding:18px 16px;border-radius:20px;background:rgba(0,0,0,.72);text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:40px;line-height:1.2;color:#fff">${STORY.hook.split('|')[0]}<br><span style="color:#ffd23f">${STORY.hook.split('|')[1] || ''}</span></div>`;
   if (beat.card) html += `<div style="position:absolute;left:60px;right:60px;top:38%;padding:34px 20px;border-radius:28px;background:rgba(10,12,30,.82);border:4px solid #fff;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;color:#fff;font-size:44px;line-height:1.25">${beat.card}</div>`;
   const fade = (beat.fadeIn ? Math.max(0, 1 - lt / 0.5) : 0), tot = TL[TL.length - 1].start + TL[TL.length - 1].dur, fo = Math.max(0, (t - (tot - 0.8)) / 0.8);
   const fl = beat.flash ? Math.max(0, 1 - lt / 0.3) : 0;
-  html += `<div style="position:absolute;inset:0;background:#fff;opacity:${fl.toFixed(3)}"></div><div style="position:absolute;inset:0;background:#000;opacity:${Math.max(fade, fo, t < 0.3 ? 1 - t / 0.3 : 0).toFixed(3)}"></div>`;
+  html += `<div style="position:absolute;inset:0;background:#fff;opacity:${fl.toFixed(3)}"></div><div style="position:absolute;inset:0;background:#000;opacity:${Math.max(fade, fo).toFixed(3)}"></div>`;
   fg.innerHTML = html;
 }
 

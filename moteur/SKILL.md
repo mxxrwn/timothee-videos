@@ -39,6 +39,15 @@ Copier `examples/timothee-ep1.json` (73 s, référence validée) et le réécrir
 - Chiffres réels (stats, numéros d'aide) : **les vérifier par recherche web** et citer la source à l'écran. Harcèlement en France : carte finale 3018 (gratuit, anonyme, confidentiel, 7j/7 9h–23h, vérifié déc. 2026).
 - Texte lu : nombres en lettres si la prononciation compte ; « CPE » est bien prononcé (« cé-pé-e »).
 
+## Règles d'accroche (tirées des statistiques réelles de l'épisode 1, 3 déc. 2026)
+Ép. 1 : 221 vues, **97 % venues du « Pour toi »**, durée moyenne regardée **6,6 s sur 74 s**, vidéo vue en entier par **2 %**. Rétention : 74 % à 1 s, **51 % à 2 s**, 34 % à 3 s, 13 % à 8 s. TikTok a donc bien testé la vidéo sur des inconnus ; c'est l'ouverture qui les perd. Pour chaque épisode :
+1. **Aucune image noire ni fondu au début** : la 1re image doit déjà montrer l'action et le texte.
+2. **`hook` en haut de l'écran les 3 premières secondes** (champ `"hook": "ligne 1|ligne 2 en jaune"` de l'histoire) : une promesse compréhensible sans connaître la série (ex. « Il mange aux toilettes depuis 47 jours|Regarde ce qui arrive »).
+3. **1re phrase compréhensible par quelqu'un qui n'a jamais vu la série** (97 % des spectateurs ne la connaissent pas) : pas de prénom inconnu en ouverture (« Lui, c'est Kylian… » ne dit rien à personne). Partir d'une image choc ou intrigante + une question implicite.
+4. **Un changement de plan fort toutes les 1 s dans les 5 premières secondes**, sous-titre visible dès 0,0 s.
+5. Chaque épisode **doit tenir seul** : rappel de 3 s maximum (« Timothée, 14 ans, harcelé parce qu'il est gros… ») avant le choix gagnant.
+6. Raconter vite : couper tout beat qui n'ajoute ni info, ni blague, ni tension.
+
 ## Série « Timothée » (concept de Marwane)
 - Timothée, 14 ans, 4e B, harcelé parce qu'il est gros (`build: "fort"` dans son preset). Harceleur : Kylian. Surnom : « Tim-boule ». Mystère : le mec en capuche = Coach Malik, nouveau prof de sport. Teaser de série : « dans 30 jours, quelqu'un met Kylian au tapis » (sur un tapis de sport, combat réglo — pas de vengeance violente).
 - Ensuite **une vidéo par jour** (« JOUR 1 », « JOUR 2 »…) : on ouvre sur le choix gagnant (« Vous avez choisi : la muscu. »), on garde un nouveau mystère ou une feinte d'ouverture, on montre l'essai avec humour, puis nouveau choix à deux cartes (`icon` : haltere, gant, course, foot).

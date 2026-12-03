@@ -33,8 +33,7 @@
      0,
      30
     ]
-   },
-   "fadeIn": true
+   }
   },
   {
    "say": "Quand les *réverbères* s'allument...",
@@ -1913,5 +1912,6 @@
     ]
    }
   }
- ]
+ ],
+ "hook": "Dans ma ville, une seule règle :|ne regarde JAMAIS sa lumière"
 }

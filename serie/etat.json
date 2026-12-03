@@ -14,10 +14,10 @@
       "numero": 1,
       "fichier": "episodes/ep01.json",
       "titre": "Tim-boule",
-      "sortie": "2026-12-03T20:00:00+01:00",
+      "sortie": "2026-12-03T11:38:17+01:00",
       "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-ep01/ep01.mp4",
       "buffer_post_id": "6b1150350708799a64bb4ed9",
-      "tiktok_video_id": null,
+      "tiktok_video_id": "7715025227083795751",
       "description": "Qui a mis Kylian au tapis ? 👀 Réponse dans 30 jours…\nMuscu 🏋️ ou boxe 🥊 ? Vote en commentaire, l'épisode de demain dépend de toi 👇\n\n#harcelement #harcelementscolaire #histoire #animation3d #serie #pourtoi #fyp",
       "question": "Par quoi Timothée commence ?",
       "options": {
@@ -36,7 +36,8 @@
         ]
       },
       "option_par_defaut": "boxe",
-      "resultat_vote": null
+      "resultat_vote": null,
+      "note": "Posté à la main par Marwane à 11 h 38 (pas via Buffer). Stats à 13 h : 221 vues, 97 % Pour toi, 6,6 s regardées en moyenne, 2 % jusqu'au bout."
     }
   ],
   "buffer": {
