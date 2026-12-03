@@ -19,6 +19,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("story"); ap.add_argument("timeline"); ap.add_argument("out")
 ap.add_argument("--stills", default=None)
 ap.add_argument("--beats", default=None, help="ex: 3-7 : re-rend seulement les segments de ces beats")
+ap.add_argument("--page", default="engine.html", help="engine.html (personnages, décors SVG) ou monde.html (monde 3D en blocs)")
 a = ap.parse_args()
 a.out = os.path.abspath(a.out)
 
@@ -26,7 +27,7 @@ story = json.load(open(a.story, encoding="utf-8"))
 tl = json.load(open(a.timeline))
 os.makedirs(a.out, exist_ok=True)
 web = os.path.join(a.out, "_web"); os.makedirs(web, exist_ok=True)
-for f in ("engine.html", "engine.js", "engine3d.js"):
+for f in ("engine.html", "engine.js", "engine3d.js", "monde.html", "monde.js"):
     shutil.copy(os.path.join(HERE, f), web)
 # three.js (module ES) fourni à côté des scripts
 for cand in (os.path.join(HERE, "three.module.js"),):
@@ -54,10 +55,11 @@ with sync_playwright() as pw:
     exe = chrome_path()
     ARGS = ["--force-color-profile=srgb", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
     br = pw.chromium.launch(executable_path=exe, args=ARGS) if exe else pw.chromium.launch(args=ARGS)
-    pg = br.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+    VW, VH = (720, 1280) if a.page == "monde.html" else (1080, 1920)
+    pg = br.new_page(viewport={"width": VW, "height": VH}, device_scale_factor=1)
     pg.on("console", lambda m: m.type in ("error", "warning") and print("console:", m.text[:300]))
     pg.on("pageerror", lambda e: print("pageerror:", str(e)[:300]))
-    pg.goto(f"http://127.0.0.1:{PORT}/engine.html"); pg.wait_for_function("window.engineReady === true", timeout=60000)
+    pg.goto(f"http://127.0.0.1:{PORT}/{a.page}"); pg.wait_for_function("window.engineReady === true", timeout=60000)
     pg.evaluate("([s,t]) => setData(s,t)", [story, tl])
     pg.evaluate("document.fonts.ready")
     pg.evaluate("render(0.5)"); pg.wait_for_timeout(400)  # charge polices + grain
@@ -90,7 +92,7 @@ with sync_playwright() as pw:
         if only is not None and not (set(seg) & only) and os.path.exists(name): continue
         tmp = os.path.join(a.out, f"seg_{k:03d}.tmp.mp4")
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                               "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp],
+                               "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp],
                               stdin=subprocess.PIPE)
         for f in range(f0, f1):
             pg.evaluate(f"render({f / FPS})")

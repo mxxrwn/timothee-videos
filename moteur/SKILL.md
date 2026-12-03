@@ -45,6 +45,17 @@ Copier `examples/timothee-ep1.json` (73 s, référence validée) et le réécrir
 - Jauge récurrente (`bar`, « CONFIANCE » ou « FORCE ») qui monte d'un épisode à l'autre.
 - La transformation = devenir **fort, endurant, confiant**. Pas de régime, de calories, de jeûne ni de pesée chiffrée pour un ado de 14 ans (risque de troubles alimentaires chez les jeunes spectateurs, et TikTok limite ce contenu). « Manger mieux », si voté = vrais repas au lieu de grignoter, sans chiffres.
 
+## Format B : « conte mystère » dans un monde 3D en blocs (`--page monde.html`)
+Analysé sur une 2e vidéo virale (« le Salueur », 2 min 48) : petite ville low-poly façon jeu de blocs, narrateur enfant à la 1re personne, **un seul mot à l'écran à la fois** (mots-clés en vert), plans de 1 à 2 s.
+- **Recette de rétention** : une RÈGLE étrange de la ville dès la 1re phrase (« Dans ma ville, il n'y a qu'une seule règle… ») → la créature/légende liée à la règle → quelqu'un enfreint la règle → il disparaît, un indice concret reste (un objet de plus, un compte qui change : 46 → 47) → un proche fait quelque chose d'inexplicable → le narrateur le suit → **révélation qui retourne la légende** (le monstre était un protecteur, la victime était devenue gardien) → émotion → **cliffhanger** (« quelque chose s'est approché… et il n'était plus sur la colline ») + carte « Partie 2 ? ».
+- Phrases très courtes, souvent coupées en deux beats (« Et à la place de la tête… » / « il a une lanterne. »). Mots-clés à mettre en vert : `*mot*` directement dans `say` (les étoiles ne sont pas lues).
+- Durée : 1 min 30 à 2 min (~65-70 beats). Rendu 720×1280 agrandi en 1080×1920, ~0,35 s/image.
+- Exemple complet : `examples/allumeur.json` (« L'Allumeur — Partie 1 »).
+- Champs propres à ce mode : `time` (day|dawn|dusk|night), `lamps` (on|off), `lampsOnSweep` [x,z] (allumage en vague), `windowsLit`, `clock` [h,m] (horloge de la place), `eyes` (yeux du Noir dans la forêt : nombre 0-1 ou {o, z} pour avancer/reculer), `room` (chambre intérieure à x=500 avec fenêtre sur un réverbère), `tomLamp`/`mamieLamp` (réverbères qui apparaissent), `blink` ("tom"|"mamie"|"chambre" : clignote 3 fois), `allumeur` {pos, rot, scale, arms: down|up|reach, blink, dim} (créature haute à tête-lanterne), `card` (texte HTML d'une carte de fin), `noCap`, `fadeIn`, `flash`, `shake`. Ces réglages restent valables d'un beat au suivant tant qu'on ne les change pas (sauf `allumeur`, `blink`, `card`).
+- Caméra : `cam` {p, p2, l, l2, fov} en coordonnées du monde, ou **`cam: {on: "id", d, d2, a, y, ly}`** pour cadrer automatiquement un personnage de face (d = distance, a = angle autour de lui, y = hauteur caméra, ly = hauteur visée). Attention : un personnage avec `rot` θ regarde vers (sin θ, cos θ) ; rot 0 = vers +z.
+- Personnages en blocs (`chars`) : `who` noe|mamie|tom|voisin, `pos` [x,y,z], `rot`, `pose` stand|wave|walk|run|lookup|arms|scared, `expr` neutral|smile|happy|sad|tears|scared|shock|angry|sus|closed, `move` {to, dur}, `coatOn`. Plan de la ville : place + horloge en (0,0) ; rue principale x≈0 de z 20 à 95, maisons à x ±15 ; colline au nord (sommet ≈ (0, 21.3, -125)) ; forêt au-delà (z < -150).
+- Même règle sonore : voix + bruitages doux, **jamais de musique**.
+
 ## 4. Format d'un beat
 ```json
 { "say": "Texte lu", "cap": "SOUS-TITRE *MOT-CLÉ*", "hl": "y",

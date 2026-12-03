@@ -44,7 +44,7 @@ def trim(x, thr=0.012):
 
 tl, chunks, t = [], [], 0.0
 for i, b in enumerate(story["beats"]):
-    say = (b.get("say") or "").strip()
+    say = (b.get("say") or "").replace("*", "").strip()
     audio = np.zeros(0, dtype=np.float32)
     if say:
         cfg = SynthesisConfig(length_scale=b.get("length_scale", speed), noise_scale=0.6, noise_w_scale=0.7,

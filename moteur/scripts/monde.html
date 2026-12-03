@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #stage{width:720px;height:1280px;position:relative;overflow:hidden}
+  #gl,#fg{position:absolute;left:0;top:0;width:720px;height:1280px}
+</style></head>
+<body><div id="stage"><canvas id="gl" width="720" height="1280"></canvas><div id="fg"></div></div>
+<script type="module">
+  const THREE = await import('./three.module.js');
+  window.THREE = THREE;
+  await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'monde.js'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  window.engineReady = true;
+</script>
+</body></html>
