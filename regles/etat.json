@@ -1,0 +1,27 @@
+{
+  "compte": "TikTok @uneseule.regle « Une Seule Règle ⭐️ » (Buffer : lemoh655)",
+  "buffer_canal": "6b115a168541f09ecb2eb199",
+  "windsor": {
+    "connecteur": "tiktok_organic",
+    "compte": "_000JstSbeLXJMRuBwLx-DdbA9EkvsSh09-t"
+  },
+  "creneaux": [
+    "09:00",
+    "20:00"
+  ],
+  "fuseau": "Europe/Paris",
+  "videos": [
+    {
+      "numero": 1,
+      "fichier": "regles/histoires/01-allumeur-p1.json",
+      "titre": "L'Allumeur — Partie 1",
+      "ville_regle": "Quand les réverbères s'allument, on rentre.",
+      "sortie": "2026-12-03T13:22:00+01:00",
+      "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-allumeur-p1b/allumeur-p1b.mp4",
+      "buffer_post_id": "6b115ab22cb063da83df7c84",
+      "tiktok_video_id": null,
+      "suite_promise": true,
+      "suite_faite": false
+    }
+  ]
+}
