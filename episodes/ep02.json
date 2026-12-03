@@ -1,0 +1,1443 @@
+{
+ "title": "Timothée — Jour 1 : Les gants qui sentent le fromage",
+ "chip": "TIMOTHÉE · JOUR 1",
+ "hook": "Son 1er coup de poing de sa vie|Regarde ce qui arrive",
+ "voice": {
+  "profil": "timothee",
+  "pad": 0.06,
+  "min": 0.7
+ },
+ "beats": [
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Premier coup de poing de sa vie.",
+   "cap": "SON *1ER* COUP DE POING",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.15
+   },
+   "push": 0.06,
+   "sfx": [
+    [
+     "heart",
+     0.05
+    ]
+   ],
+   "tags": [
+    {
+     "k": "coups donnés",
+     "v": "0 en 14 ans",
+     "c": "y",
+     "at": [
+      70,
+      1500
+     ],
+     "delay": 0.35,
+     "to": [
+      420,
+      1100
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Trois. Deux. Un.",
+   "cap": "3... 2... 1...",
+   "hl": "o",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.9,
+     -0.2
+    ]
+   },
+   "shot": {
+    "x": 470,
+    "y": 950,
+    "z": 2.0
+   },
+   "push": 0.12,
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "heart",
+     0.45
+    ]
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Bam !",
+   "cap": "*BAM !*",
+   "hl": "r",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "punch": true,
+   "bagHit": true,
+   "flash": true,
+   "shake": 1.2,
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 600,
+    "y": 1100,
+    "z": 1.3
+   },
+   "sfx": [
+    "thud"
+   ],
+   "min": 0.8
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Le sac n'a pas bougé.",
+   "cap": "LE SAC : *PAS BOUGÉ*",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "tim": {
+    "x": 420,
+    "mood": "shock",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 780,
+    "y": 1050,
+    "z": 1.6
+   },
+   "tags": [
+    {
+     "k": "dégâts au sac",
+     "v": "0",
+     "c": "y",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.2,
+     "to": [
+      800,
+      1100
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Timothée, si.",
+   "cap": "TIMOTHÉE... *SI*",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "shake": 0.8,
+   "tim": {
+    "x": 420,
+    "pose": "floor",
+    "mood": "hurt",
+    "glassesAskew": true,
+    "tilt": -12,
+    "hands": {
+     "L": [
+      -170,
+      -240
+     ],
+     "R": [
+      170,
+      -240
+     ]
+    }
+   },
+   "shot": {
+    "x": 480,
+    "y": 1350,
+    "z": 1.4
+   },
+   "sfx": [
+    "thud"
+   ],
+   "tags": [
+    {
+     "k": "dignité",
+     "v": "en pause",
+     "c": "p",
+     "at": [
+      600,
+      330
+     ],
+     "delay": 0.3,
+     "to": [
+      420,
+      1250
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Quatorze ans. Harcelé parce qu'il est gros.",
+   "cap": "14 ANS. *HARCELÉ*",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "hallway",
+   "cut": true,
+   "crowd": "insult",
+   "words": [
+    "TIM-BOULE",
+    "LE GROS",
+    "LA HONTE",
+    "BOUFFON"
+   ],
+   "tim": {
+    "mood": "sad",
+    "look": [
+     0,
+     0.5
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.05
+   }
+  },
+  {
+   "say": "Hier, le choix est tombé.",
+   "cap": "LE CHOIX EST *TOMBÉ*",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "choice",
+   "cut": true,
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LA MUSCU",
+      "sub": "devenir costaud",
+      "color": "y",
+      "icon": "haltere",
+      "at": -1
+     },
+     {
+      "title": "LA BOXE",
+      "sub": "prendre confiance",
+      "color": "p",
+      "icon": "gant",
+      "at": -1
+     }
+    ]
+   }
+  },
+  {
+   "say": "La boxe.",
+   "cap": "*LA BOXE*",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "choice",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LA BOXE",
+      "sub": "prendre confiance",
+      "color": "p",
+      "icon": "gant",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": false,
+   "say": "Lundi, dix-sept heures. Gymnase vide.",
+   "cap": "17 H. GYMNASE *VIDE*",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "coach": {
+    "x": 230,
+    "y": 1640,
+    "look": [
+     0.6,
+     0
+    ],
+    "mood": "soft"
+   },
+   "tim": {
+    "x": 520,
+    "mood": "neutral",
+    "look": [
+     -0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1150,
+    "z": 1.0
+   }
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": false,
+   "say": "Coach Malik lui tend des gants.",
+   "cap": "LE COACH TEND *DES GANTS*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "coach": {
+    "x": 230,
+    "y": 1640,
+    "look": [
+     0.6,
+     0
+    ],
+    "mood": "smirk",
+    "hands": {
+     "L": [
+      -110,
+      -260
+     ],
+     "R": [
+      190,
+      -380
+     ]
+    }
+   },
+   "tim": {
+    "x": 520,
+    "mood": "happy",
+    "look": [
+     -0.7,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 400,
+    "y": 1050,
+    "z": 1.5
+   },
+   "tags": [
+    {
+     "k": "gants",
+     "v": "prêtés",
+     "c": "g",
+     "at": [
+      620,
+      330
+     ],
+     "delay": 0.4,
+     "to": [
+      390,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Ils sentent le vieux fromage.",
+   "cap": "ODEUR : *VIEUX FROMAGE*",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "tim": {
+    "x": 520,
+    "mood": "hurt",
+    "look": [
+     0,
+     0.3
+    ],
+    "hands": {
+     "L": [
+      -60,
+      -420
+     ],
+     "R": [
+      60,
+      -420
+     ]
+    }
+   },
+   "coach": {
+    "x": 230,
+    "y": 1640,
+    "look": [
+     0.6,
+     0
+    ],
+    "mood": "laugh"
+   },
+   "shot": {
+    "x": 520,
+    "y": 1000,
+    "z": 1.7
+   },
+   "tags": [
+    {
+     "k": "fromage",
+     "v": "97 %",
+     "c": "y",
+     "at": [
+      620,
+      330
+     ],
+     "delay": 0.3,
+     "to": [
+      560,
+      880
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Règle numéro un : on protège son visage.",
+   "cap": "RÈGLE 1 : *PROTÈGE TON VISAGE*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "sid": 6,
+   "coach": {
+    "x": 300,
+    "y": 1640,
+    "look": [
+     0.6,
+     0
+    ],
+    "mood": "determined",
+    "hands": {
+     "L": [
+      -120,
+      -480
+     ],
+     "R": [
+      120,
+      -480
+     ]
+    }
+   },
+   "tim": {
+    "x": 640,
+    "mood": "neutral",
+    "look": [
+     -0.7,
+     0
+    ]
+   },
+   "shot": {
+    "x": 330,
+    "y": 1020,
+    "z": 1.7
+   }
+  },
+  {
+   "say": "Facile. Son visage a déjà arrêté un ballon.",
+   "cap": "IL A *DE L'EXPÉRIENCE*",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "gym",
+   "act": "hit",
+   "cut": true,
+   "shot": {
+    "x": 420,
+    "y": 1150,
+    "z": 1.3
+   },
+   "sfx": [
+    [
+     "boing",
+     0.5
+    ]
+   ],
+   "shake": 0.8,
+   "min": 1.1,
+   "tags": [
+    {
+     "k": "ballons arrêtés",
+     "v": "1",
+     "c": "y",
+     "at": [
+      600,
+      330
+     ],
+     "delay": 0.9,
+     "to": [
+      540,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Première série : dix coups.",
+   "cap": "SÉRIE 1 : *10 COUPS*",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "punch": true,
+   "bagHit": true,
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 600,
+    "y": 1100,
+    "z": 1.2
+   },
+   "sfx": [
+    [
+     "thud",
+     0.25
+    ]
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Au bout de trois, ses bras sont en guimauve.",
+   "cap": "BRAS : *GUIMAUVE*",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "punch": "hold",
+   "tim": {
+    "x": 420,
+    "mood": "hurt",
+    "look": [
+     0.8,
+     -0.1
+    ],
+    "tilt": -6
+   },
+   "shot": {
+    "x": 470,
+    "y": 1000,
+    "z": 1.7
+   },
+   "tags": [
+    {
+     "k": "batterie",
+     "v": "12 %",
+     "c": "r",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.4,
+     "to": [
+      420,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Mais il ne s'arrête pas.",
+   "cap": "IL *NE S'ARRÊTE PAS*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 440,
+    "y": 960,
+    "z": 2.1
+   },
+   "push": 0.1
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Quatre. Cinq. Six.",
+   "cap": "4... 5... 6...",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "punch": true,
+   "bagHit": true,
+   "shake": 0.5,
+   "tim": {
+    "x": 420,
+    "mood": "determined",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 620,
+    "y": 1150,
+    "z": 1.15
+   },
+   "sfx": [
+    [
+     "thud",
+     0.25
+    ],
+    [
+     "thud",
+     0.7
+    ],
+    [
+     "thud",
+     1.1
+    ]
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Dix !",
+   "cap": "*DIX !*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "punch": true,
+   "bagHit": "big",
+   "flash": true,
+   "shake": 1,
+   "tim": {
+    "x": 420,
+    "mood": "happy",
+    "look": [
+     0.8,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 600,
+    "y": 1100,
+    "z": 1.3
+   },
+   "sfx": [
+    "thud",
+    [
+     "ding",
+     0.4
+    ]
+   ],
+   "tags": [
+    {
+     "k": "coups",
+     "v": "10 / 10",
+     "c": "g",
+     "at": [
+      600,
+      330
+     ],
+     "delay": 0.3,
+     "to": [
+      800,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": true,
+   "gloves": true,
+   "say": "Dix coups. Record personnel pulvérisé.",
+   "cap": "RECORD *PULVÉRISÉ*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "punch": "hold",
+   "tim": {
+    "x": 420,
+    "mood": "happy",
+    "look": [
+     0,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 470,
+    "y": 1000,
+    "z": 1.7
+   },
+   "tags": [
+    {
+     "k": "ancien record",
+     "v": "0",
+     "c": "y",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.4,
+     "to": [
+      430,
+      880
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gym",
+   "bag": false,
+   "gloves": false,
+   "say": "Le coach ne dit rien. Il sourit.",
+   "cap": "LE COACH *SOURIT*",
+   "hl": "g",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "cut": true,
+   "coach": {
+    "x": 560,
+    "y": 1660,
+    "s": 1.1,
+    "look": [
+     -0.2,
+     0
+    ],
+    "mood": "smirk"
+   },
+   "tim": false,
+   "shot": {
+    "x": 560,
+    "y": 1000,
+    "z": 1.8
+   },
+   "push": 0.08
+  },
+  {
+   "scene": "gym",
+   "bag": false,
+   "gloves": false,
+   "say": "Demain, même heure. Et lave les gants.",
+   "cap": "« ET LAVE *LES GANTS* »",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "sid": 6,
+   "coach": {
+    "x": 560,
+    "y": 1660,
+    "s": 1.1,
+    "look": [
+     0,
+     0
+    ],
+    "mood": "laugh",
+    "hands": {
+     "L": [
+      -110,
+      -260
+     ],
+     "R": [
+      200,
+      -470
+     ]
+    }
+   },
+   "tim": false,
+   "shot": {
+    "x": 560,
+    "y": 1050,
+    "z": 1.5
+   }
+  },
+  {
+   "say": "Pendant ce temps, Kylian lit l'emploi du temps.",
+   "cap": "KYLIAN LIT *L'EMPLOI DU TEMPS*",
+   "hl": "b",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "hallway",
+   "cut": true,
+   "tim": false,
+   "kylian": {
+    "x": 600,
+    "mood": "sus",
+    "look": [
+     0,
+     0.4
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -400
+     ],
+     "R": [
+      90,
+      -400
+     ]
+    }
+   },
+   "shot": {
+    "x": 600,
+    "y": 1100,
+    "z": 1.5
+   }
+  },
+  {
+   "say": "À l'envers. Depuis dix minutes.",
+   "cap": "*À L'ENVERS*. DEPUIS 10 MIN",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "hallway",
+   "tim": false,
+   "kylian": {
+    "x": 600,
+    "mood": "shock",
+    "tilt": 14,
+    "look": [
+     0,
+     0.4
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -400
+     ],
+     "R": [
+      90,
+      -400
+     ]
+    }
+   },
+   "shot": {
+    "x": 600,
+    "y": 1000,
+    "z": 1.9
+   },
+   "tags": [
+    {
+     "k": "sens de lecture",
+     "v": "180°",
+     "c": "b",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.2,
+     "to": [
+      600,
+      900
+     ]
+    },
+    {
+     "k": "temps perdu",
+     "v": "10 min",
+     "c": "r",
+     "at": [
+      600,
+      520
+     ],
+     "delay": 0.8,
+     "to": [
+      650,
+      1100
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Des gants de boxe ? Pour taper dans ton goûter ?",
+   "cap": "« POUR TAPER *TON GOÛTER* ? »",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "sid": 7,
+   "scene": "hallway",
+   "cut": true,
+   "kylian": true,
+   "act": "laugh",
+   "crowd": "laugh",
+   "tim": {
+    "mood": "neutral",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 640,
+    "y": 1150,
+    "z": 1.25
+   }
+  },
+  {
+   "say": "Timothée ne répond rien.",
+   "cap": "IL *NE RÉPOND RIEN*",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "hallway",
+   "cut": true,
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.3,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.9
+   }
+  },
+  {
+   "say": "Il compte. Vingt-neuf jours.",
+   "cap": "IL COMPTE : *J-29*",
+   "hl": "o",
+   "chip": "J-29",
+   "scene": "hallway",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1000,
+    "z": 2.2
+   },
+   "push": 0.1,
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "tags": [
+    {
+     "k": "compte à rebours",
+     "v": "J-29",
+     "c": "o",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.3,
+     "to": [
+      540,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Le soir, un message. Numéro inconnu.",
+   "cap": "UN *NUMÉRO INCONNU*",
+   "hl": "o",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "chat",
+   "cut": true,
+   "sfx": [
+    "ding"
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 0,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   }
+  },
+  {
+   "say": "Je t'ai vu au gymnase.",
+   "cap": "« JE T'AI *VU* »",
+   "hl": "o",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "chat",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 1,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   },
+   "tags": [
+    {
+     "k": "niveau louche",
+     "v": "100 %",
+     "c": "o",
+     "at": [
+      600,
+      1150
+     ],
+     "delay": 0.3,
+     "to": [
+      540,
+      560
+     ],
+     "ui": true
+    }
+   ]
+  },
+  {
+   "say": "Personne ne savait. Même pas sa mère.",
+   "cap": "PERSONNE *NE SAVAIT*",
+   "hl": "r",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "bedroom",
+   "cut": true,
+   "tim": {
+    "mood": "shock",
+    "prop": "phone",
+    "look": [
+     0,
+     0.5
+    ],
+    "hands": {
+     "L": [
+      -30,
+      -340
+     ],
+     "R": [
+      30,
+      -350
+     ]
+    }
+   },
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.6
+   },
+   "shake": 0.4
+  },
+  {
+   "say": "Il demande : t'es qui ?",
+   "cap": "« T KI ? »",
+   "hl": "y",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "chat",
+   "cut": true,
+   "sfx": [
+    [
+     "pop",
+     0.3
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 1,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     },
+     {
+      "me": true,
+      "text": "t ki ?",
+      "seen": "Vu"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   }
+  },
+  {
+   "say": "Réponse : continue. Et regarde le deuxième rang.",
+   "cap": "« REGARDE LE *2E RANG* »",
+   "hl": "o",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "chat",
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 2,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     },
+     {
+      "me": true,
+      "text": "t ki ?",
+      "seen": "Vu"
+     },
+     {
+      "name": "Inconnu",
+      "text": "continue. et regarde le 2e rang.",
+      "color": "#FFD7A8"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   }
+  },
+  {
+   "say": "Le lendemain, au deuxième rang...",
+   "cap": "AU *2E RANG*...",
+   "hl": "o",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "classroom",
+   "cut": true,
+   "ines": true,
+   "tim": {
+    "mood": "sus",
+    "look": [
+     0.8,
+     0
+    ],
+    "hands": {
+     "L": [
+      -60,
+      -300
+     ],
+     "R": [
+      60,
+      -300
+     ]
+    }
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.2
+   },
+   "push": 0.08,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ]
+  },
+  {
+   "say": "Inès. Celle qui a tout vu, le jour du ballon.",
+   "cap": "*INÈS*. ELLE A TOUT VU",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "classroom",
+   "ines": {
+    "mood": "neutral",
+    "look": [
+     -0.8,
+     0
+    ]
+   },
+   "tim": {
+    "mood": "sus",
+    "look": [
+     0.8,
+     0
+    ],
+    "hands": {
+     "L": [
+      -60,
+      -300
+     ],
+     "R": [
+      60,
+      -300
+     ]
+    }
+   },
+   "shot": {
+    "x": 700,
+    "y": 1150,
+    "z": 1.5
+   }
+  },
+  {
+   "say": "Elle détourne les yeux. Trop vite.",
+   "cap": "INÈS DÉTOURNE *LES YEUX*",
+   "hl": "p",
+   "chip": "TIMOTHÉE · JOUR 1",
+   "scene": "classroom",
+   "ines": {
+    "mood": "sus",
+    "look": [
+     0.6,
+     0.3
+    ]
+   },
+   "tim": {
+    "mood": "sus",
+    "look": [
+     0.8,
+     0
+    ],
+    "hands": {
+     "L": [
+      -60,
+      -300
+     ],
+     "R": [
+      60,
+      -300
+     ]
+    }
+   },
+   "shot": {
+    "x": 760,
+    "y": 1100,
+    "z": 1.8
+   },
+   "tags": [
+    {
+     "k": "suspecte",
+     "v": "n° 1",
+     "c": "o",
+     "at": [
+      70,
+      330
+     ],
+     "delay": 0.5,
+     "to": [
+      790,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Force : sept sur cent. C'est un début.",
+   "cap": "FORCE : *7 / 100*",
+   "hl": "g",
+   "scene": "bar",
+   "chip": "DEMAIN · JOUR 2",
+   "cut": true,
+   "tim": {
+    "mood": "happy",
+    "prop": null,
+    "look": [
+     0,
+     0
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "ui": {
+    "type": "bar",
+    "label": "FORCE",
+    "from": 0,
+    "to": 7,
+    "color": "g",
+    "mood": "happy"
+   }
+  },
+  {
+   "say": "Demain, il ajoute quoi ?",
+   "cap": "DEMAIN, IL AJOUTE *QUOI* ?",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 2",
+   "ui": {
+    "type": "choice",
+    "cards": []
+   }
+  },
+  {
+   "say": "Courir à six heures du matin,",
+   "cap": "*COURIR* À 6 H",
+   "hl": "g",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 2",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "COURIR",
+      "sub": "à 6 h du matin",
+      "color": "g",
+      "icon": "course",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "say": "ou la muscu ?",
+   "cap": "OU *LA MUSCU* ?",
+   "hl": "y",
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 2",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "COURIR",
+      "sub": "à 6 h du matin",
+      "color": "g",
+      "icon": "course",
+      "at": -1
+     },
+     {
+      "title": "LA MUSCU",
+      "sub": "devenir costaud",
+      "color": "y",
+      "icon": "haltere",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Commente. Dans vingt-neuf jours, tu sauras qui met Kylian au tapis.",
+   "cap": "DANS 29 JOURS : *QUI* ?",
+   "hl": "o",
+   "scene": "gym",
+   "cut": true,
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "COMMENTE ↓",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.1
+   }
+  },
+  {
+   "say": "Et si toi, tu vis ça : appelle le trente dix-huit. Gratuit, anonyme, confidentiel.",
+   "cap": "APPELLE LE *3018*",
+   "hl": "p",
+   "scene": "end",
+   "chip": "",
+   "hold": 0.8,
+   "ui": {
+    "type": "end",
+    "head": "VICTIME OU TÉMOIN ?",
+    "big": "3018",
+    "lines": [
+     "Gratuit · anonyme · confidentiel",
+     "7j/7 · de 9 h à 23 h",
+     "Appli 3018 · 3018.fr"
+    ],
+    "foot": "Parles-en. Tu n'es pas seul."
+   }
+  }
+ ]
+}

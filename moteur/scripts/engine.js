@@ -399,7 +399,24 @@ SCENES.gym = (b, lt) => {
       ball += laughText(t.x - 120, 1700 - 860 * t.s, -15, lt, 0.55, 'BOUM', '#fff', 90);
     } else t.mood = 'shock';
   }
+  // sac de frappe suspendu (b.bag : true | {x}) ; b.punch : Timothée frappe (le sac bouge si b.bagHit)
+  if (b.bag) {
+    const bx = (b.bag.x || 800), hk = b.bagHit ? clamp((lt - 0.18) / 1.6, 0, 1) : 0;
+    const ang = b.bagHit && lt > 0.18 ? Math.sin(hk * 14) * 9 * (1 - hk) * (b.bagHit === 'big' ? 2 : 1) : 0;
+    o += `<g transform="translate(${bx} 560) rotate(${ang.toFixed(2)})"><path d="M 0 -800 L 0 260" stroke="#555" stroke-width="12" stroke-dasharray="22 10"/><rect x="-120" y="260" width="240" height="560" rx="70" fill="#B7312C" stroke="${INK}" stroke-width="9"/><rect x="-120" y="330" width="240" height="40" fill="#8f2420" stroke="${INK}" stroke-width="6"/><rect x="-120" y="710" width="240" height="40" fill="#8f2420" stroke="${INK}" stroke-width="6"/><path d="M -70 420 Q -84 540 -70 660" stroke="#e46a63" stroke-width="12" fill="none" stroke-linecap="round"/></g>`;
+  }
+  if (b.punch) {
+    const pk = b.punch === 'hold' ? 1 : clamp(Math.sin(clamp(lt / 0.32, 0, 1) * Math.PI), 0, 1);
+    t.hands = { L: [-60, -400], R: [lerp(90, 250, pk), lerp(-400, -430, pk)] };
+  }
+  if (b.coach) o += P(Object.assign({ who: 'coach', x: 860, y: 1660, s: 1.0, look: [-0.7, 0], mood: 'soft' }, typeof b.coach === 'object' ? b.coach : {}), lt);
   if (b.tim !== false) o += P(t, lt);
+  // gants de boxe rouges sur les mains de Timothée (dessinés devant)
+  if (b.gloves && b.tim !== false) {
+    const s = (t.s || 1), hx = 112, hd = Object.assign({ L: [-hx, -212], R: [hx, -212] }, t.hands || {});
+    const pz = t.pose === 'floor' ? 0 : 0;
+    for (const sd of ['L', 'R']) { const gx = t.x + hd[sd][0] * s, gy = t.y + (hd[sd][1] + pz) * s; o += `<g transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)}) scale(${(0.62 * s).toFixed(2)}) ${sd === 'L' ? 'scale(-1 1)' : ''}">${ICONS.gant}</g>`; }
+  }
   o += ball;
   if (b.hero) o += `<g filter="url(#herorim)">${person({ who: 'kid', x: 600, y: 1640, s: 1.25, silhouette: '#0b0a12', hairStyle: 'short', noShadow: true, hands: { L: [-150, -300], R: [150, -300] } }, lt)}</g>` + laughText(600, 560, 0, lt, 0.3, '???', '#FFD23F', 150);
   if (b.crowd === 'laugh') o += laughText(170, 1120, -10, lt, 0.05) + laughText(560, 1040, 6, lt, 0.2, 'MDRRR', '#FF5FA2') + laughText(930, 1150, 12, lt, 0.35);

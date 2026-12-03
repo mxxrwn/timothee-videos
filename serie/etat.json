@@ -6,8 +6,8 @@
   ],
   "fuseau": "Europe/Paris",
   "jauges": {
-    "CONFIANCE": 18,
-    "FORCE": 0
+    "CONFIANCE": 22,
+    "FORCE": 7
   },
   "episodes": [
     {
@@ -36,8 +36,45 @@
         ]
       },
       "option_par_defaut": "boxe",
+      "resultat_vote": {
+        "gagnant": "boxe",
+        "votes": {
+          "muscu": 0,
+          "boxe": 0
+        },
+        "note": "0 commentaire remonté par Windsor (cache, pas de rafraîchissement à la demande) → option par défaut"
+      },
+      "note": "Posté à la main par Marwane à 11 h 38 (pas via Buffer). Stats à 13 h : 221 vues, 97 % Pour toi, 6,6 s regardées en moyenne, 2 % jusqu'au bout. Doublon : un post Buffer (6b1150350708799a64bb4ed9) de la même vidéo était programmé à 20 h le 3 déc. et était en cours d'envoi à 20 h 02."
+    },
+    {
+      "numero": 2,
+      "fichier": "episodes/ep02.json",
+      "titre": "Les gants qui sentent le fromage",
+      "sortie": "2026-12-03T20:45:00+01:00",
+      "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-ep02/ep02.mp4",
+      "buffer_post_id": "6b11c0836a0df8c962b17d82",
+      "description": "Son premier coup de poing… le sac a gagné 🥊😭 Et qui lui a envoyé ce message ? 👀\nCourir 🏃 ou muscu 🏋️ ? Vote en commentaire, l'épisode suivant dépend de toi 👇\n\n#harcelement #harcelementscolaire #histoire #animation3d #serie #pourtoi #boxe",
+      "question": "Demain, Timothée ajoute quoi ?",
+      "options": {
+        "course": [
+          "courir",
+          "course",
+          "footing",
+          "jogging",
+          "🏃",
+          "run"
+        ],
+        "muscu": [
+          "muscu",
+          "muscul",
+          "🏋",
+          "fonte",
+          "salle"
+        ]
+      },
+      "option_par_defaut": "course",
       "resultat_vote": null,
-      "note": "Posté à la main par Marwane à 11 h 38 (pas via Buffer). Stats à 13 h : 221 vues, 97 % Pour toi, 6,6 s regardées en moyenne, 2 % jusqu'au bout."
+      "note": "Tâche de 20 h lancée à 20 h 01 (après l'heure) : épisode programmé dès la fin du rendu, pas à 20 h pile."
     }
   ],
   "buffer": {
