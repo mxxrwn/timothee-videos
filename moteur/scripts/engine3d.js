@@ -40,6 +40,8 @@
     bedroom: { hemi: ['#9fb4ff', '#1a1c40', 0.75], key: ['#a9bcff', 1.3], rim: ['#7fa0ff', 2.4], glow: 2.2 },
     cantine: { hemi: ['#fff8e8', '#6a5a3a', 1.2], key: ['#fff6e6', 2.4], rim: ['#ffe9b8', 1.8] },
     trash: { hemi: ['#f3e9ff', '#3a2870', 1.1], key: ['#fff0e2', 2.3], rim: ['#c9a8ff', 2.2] },
+    street: { hemi: ['#ffe2cc', '#2a2850', 1.15], key: ['#ffd2a6', 2.4], rim: ['#9fb6ff', 2.4] },
+    street_night: { hemi: ['#9fb4ff', '#1a1c40', 0.85], key: ['#ffe7a8', 1.8], rim: ['#7fa0ff', 2.4] },
   };
 
   function V(x, y, z = 0) { return new T.Vector3(x, -y, z); }
@@ -209,6 +211,15 @@
         limb(g, V(sd * lx, hip + 16, 0), V(sd * (lx + 6), hip + 22, 135), legR, pantsM);
         limb(g, V(sd * (lx + 6), hip + 22, 135), V(sd * (lx + 8), -40, 140), legR * 0.92, pantsM);
         add(g, G.sph, shoeM, V(sd * (lx + 8), -20, 165), [44, 25, 58]);
+      }
+    } else if (pose === 'run') {
+      // course : jambes en ciseaux (p.runPh = phase)
+      const ph = p.runPh || lt * 9;
+      for (const sd of [-1, 1]) {
+        const a = Math.sin(ph) * sd, lift = Math.max(0, a);
+        const ky = hip + 125 - lift * 45, kz = 18 + a * 40, fy = -40 - lift * 60, fz = 4 + a * 26 - lift * 20;
+        limb(g, V(sd * lx, hip + 10, 0), V(sd * lx, ky, kz), legR, pantsM); limb(g, V(sd * lx, ky, kz), V(sd * lx * 0.95, fy, fz), legR * 0.95, pantsM);
+        add(g, G.sph, shoeM, V(sd * lx, fy + 20, fz + 18), [44, 25, 60]); add(g, G.sph, soleM, V(sd * lx, fy + 32, fz + 18), [46, 10, 62]);
       }
     } else if (pose === 'floor') {
       for (const sd of [-1, 1]) {

@@ -1,0 +1,1332 @@
+{
+ "title": "Timothée — Jour 2 : Doublé par un pigeon",
+ "chip": "TIMOTHÉE · JOUR 2",
+ "hook": "Il court à 6 h du matin|Quelqu'un le suit...",
+ "voice": {
+  "profil": "timothee",
+  "pad": 0.06,
+  "min": 0.7
+ },
+ "beats": [
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "speedlines": true,
+   "say": "Six heures du matin.",
+   "cap": "*6 H* DU MATIN",
+   "hl": "o",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1200,
+    "z": 1.05
+   },
+   "sfx": [
+    [
+     "heart",
+     0.05
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "cut": true,
+   "sweat": true,
+   "say": "Il court seul, dans le noir.",
+   "cap": "IL COURT *DANS LE NOIR*",
+   "hl": "b",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.7,
+     0
+    ]
+   },
+   "shot": {
+    "x": 560,
+    "y": 980,
+    "z": 2.0
+   },
+   "push": 0.08,
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "cut": true,
+   "shake": 0.6,
+   "say": "Et quelqu'un le suit.",
+   "cap": "QUELQU'UN *LE SUIT*",
+   "hl": "r",
+   "tim": {
+    "mood": "shock",
+    "look": [
+     -0.9,
+     0
+    ]
+   },
+   "shot": {
+    "x": 520,
+    "y": 1050,
+    "z": 1.7
+   },
+   "sfx": [
+    [
+     "heart",
+     0.0
+    ],
+    [
+     "heart",
+     0.4
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "speedlines": true,
+   "cut": true,
+   "say": "Il accélère. Le bruit aussi.",
+   "cap": "IL *ACCÉLÈRE*. LE BRUIT AUSSI",
+   "hl": "r",
+   "tim": {
+    "mood": "shock",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 600,
+    "y": 1150,
+    "z": 1.3
+   },
+   "push": 0.1,
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "cut": true,
+   "say": "Il se retourne...",
+   "cap": "IL SE *RETOURNE*...",
+   "hl": "o",
+   "tim": {
+    "mood": "shock",
+    "look": [
+     -0.9,
+     0.2
+    ]
+   },
+   "shot": {
+    "x": 480,
+    "y": 950,
+    "z": 2.3
+   },
+   "push": 0.12,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "tim": false,
+   "cut": true,
+   "flash": true,
+   "pigeon": {
+    "x": 520,
+    "y": 1760,
+    "s": 1.6
+   },
+   "say": "Un pigeon.",
+   "cap": "UN *PIGEON*.",
+   "hl": "y",
+   "shot": {
+    "x": 560,
+    "y": 1560,
+    "z": 2.0
+   },
+   "sfx": [
+    "boing"
+   ],
+   "min": 1.0,
+   "tags": [
+    {
+     "k": "niveau de danger",
+     "v": "0 %",
+     "c": "y",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      600,
+      1500
+     ],
+     "delay": 0.3
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "hallway",
+   "cut": true,
+   "crowd": "insult",
+   "words": [
+    "TIM-BOULE",
+    "LE GROS",
+    "LA HONTE",
+    "BOUFFON"
+   ],
+   "say": "Quatorze ans. Harcelé parce qu'il est gros.",
+   "cap": "14 ANS. *HARCELÉ*",
+   "hl": "p",
+   "tim": {
+    "mood": "sad",
+    "look": [
+     0,
+     0.5
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1250,
+    "z": 1.05
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "choice",
+   "cut": true,
+   "say": "Vous avez choisi : courir à six heures.",
+   "cap": "VOUS AVEZ CHOISI : *COURIR*",
+   "hl": "g",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "COURIR",
+      "sub": "à 6 h du matin",
+      "color": "g",
+      "icon": "course",
+      "at": 0
+     }
+    ]
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "bedroom",
+   "cut": true,
+   "say": "Réveil : cinq heures cinquante-neuf.",
+   "cap": "RÉVEIL : *5 H 59*",
+   "hl": "r",
+   "sfx": [
+    "ding",
+    [
+     "ding",
+     0.35
+    ]
+   ],
+   "shake": 0.5,
+   "tim": {
+    "mood": "hurt",
+    "prop": null,
+    "look": [
+     0,
+     0.2
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.5
+   },
+   "tags": [
+    {
+     "k": "heure",
+     "v": "5 h 59",
+     "c": "r",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      300,
+      560
+     ],
+     "delay": 0.3
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "bedroom",
+   "say": "Son lit lui fait une offre.",
+   "cap": "LE LIT : *« RESTE... »*",
+   "hl": "b",
+   "tim": {
+    "mood": "soft",
+    "prop": null,
+    "look": [
+     0,
+     0.4
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "shot": {
+    "x": 540,
+    "y": 1150,
+    "z": 1.25
+   },
+   "tags": [
+    {
+     "k": "confort du lit",
+     "v": "1000 %",
+     "c": "b",
+     "at": [
+      600,
+      330
+     ],
+     "to": [
+      700,
+      1300
+     ],
+     "delay": 0.3
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "bedroom",
+   "cut": true,
+   "say": "Il refuse. Il se lève.",
+   "cap": "IL *SE LÈVE*",
+   "hl": "g",
+   "tim": {
+    "mood": "determined",
+    "prop": null,
+    "look": [
+     0,
+     0
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "shot": {
+    "x": 540,
+    "y": 980,
+    "z": 1.9
+   },
+   "push": 0.06,
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "cut": true,
+   "say": "Cent mètres.",
+   "cap": "*100 MÈTRES*",
+   "hl": "y",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1200,
+    "z": 1.1
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "sweat": true,
+   "cut": true,
+   "say": "Ses poumons déposent un préavis de grève.",
+   "cap": "POUMONS : *EN GRÈVE*",
+   "hl": "r",
+   "tim": {
+    "mood": "hurt",
+    "look": [
+     0.6,
+     0.2
+    ],
+    "tilt": -5
+   },
+   "shot": {
+    "x": 560,
+    "y": 1000,
+    "z": 1.8
+   },
+   "tags": [
+    {
+     "k": "souffle",
+     "v": "3 %",
+     "c": "r",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      560,
+      950
+     ],
+     "delay": 0.4
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "cut": true,
+   "pigeon": {
+    "x": 120,
+    "y": 1800,
+    "s": 1.0,
+    "dx": 520
+   },
+   "say": "Un pigeon le double. En marchant.",
+   "cap": "UN PIGEON *LE DOUBLE*",
+   "hl": "y",
+   "tim": {
+    "x": 460,
+    "mood": "hurt",
+    "look": [
+     0.5,
+     0.3
+    ]
+   },
+   "shot": {
+    "x": 520,
+    "y": 1300,
+    "z": 1.15
+   },
+   "sfx": [
+    [
+     "boing",
+     0.9
+    ]
+   ],
+   "tags": [
+    {
+     "k": "score",
+     "v": "pigeon 1 · Tim 0",
+     "c": "y",
+     "at": [
+      560,
+      1560
+     ],
+     "to": [
+      700,
+      1720
+     ],
+     "delay": 0.8
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "cut": true,
+   "oldman": {
+    "x": 800,
+    "y": 1600,
+    "s": 0.95
+   },
+   "say": "Puis un papi. Avec son chien.",
+   "cap": "PUIS *UN PAPI*",
+   "hl": "o",
+   "tim": {
+    "x": 330,
+    "mood": "shock",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 560,
+    "y": 1250,
+    "z": 1.1
+   },
+   "tags": [
+    {
+     "k": "âge",
+     "v": "81 ans",
+     "c": "o",
+     "at": [
+      640,
+      330
+     ],
+     "to": [
+      800,
+      1330
+     ],
+     "delay": 0.4
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "night",
+   "run": true,
+   "oldman": {
+    "x": 800,
+    "y": 1600,
+    "s": 0.95
+   },
+   "say": "Le chien a pitié de lui.",
+   "cap": "LE CHIEN *A PITIÉ*",
+   "hl": "p",
+   "tim": {
+    "x": 330,
+    "mood": "hurt",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 900,
+    "y": 1450,
+    "z": 2.0
+   },
+   "push": 0.06,
+   "sfx": [
+    [
+     "boing",
+     0.4
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "run": true,
+   "cut": true,
+   "say": "Mais il ne s'arrête pas.",
+   "cap": "IL *NE S'ARRÊTE PAS*",
+   "hl": "g",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.6,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1000,
+    "z": 2.0
+   },
+   "push": 0.1,
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "run": true,
+   "speedlines": true,
+   "cut": true,
+   "say": "Le soleil se lève. Lui aussi, un peu.",
+   "cap": "LE SOLEIL *SE LÈVE*",
+   "hl": "o",
+   "tim": {
+    "mood": "happy",
+    "look": [
+     0.6,
+     -0.1
+    ]
+   },
+   "shot": {
+    "x": 600,
+    "y": 1150,
+    "z": 1.05
+   },
+   "tags": [
+    {
+     "k": "distance",
+     "v": "1,2 km",
+     "c": "g",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      540,
+      900
+     ],
+     "delay": 0.5
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "cut": true,
+   "runner": {
+    "x": 900,
+    "y": 1430,
+    "s": 0.6
+   },
+   "say": "Et là, au bout de la rue...",
+   "cap": "AU BOUT *DE LA RUE*...",
+   "hl": "o",
+   "tim": {
+    "x": 380,
+    "mood": "sus",
+    "look": [
+     0.9,
+     0
+    ]
+   },
+   "shot": {
+    "x": 640,
+    "y": 1200,
+    "z": 1.2
+   },
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "runner": {
+    "x": 860,
+    "y": 1430,
+    "s": 0.6
+   },
+   "tim": false,
+   "cut": true,
+   "say": "Une capuche orange. Qui court.",
+   "cap": "UNE *CAPUCHE ORANGE*",
+   "hl": "o",
+   "shot": {
+    "x": 860,
+    "y": 1180,
+    "z": 2.4
+   },
+   "push": 0.1,
+   "tags": [
+    {
+     "k": "niveau louche",
+     "v": "100 %",
+     "c": "o",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      860,
+      1330
+     ],
+     "delay": 0.4
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "chat",
+   "cut": true,
+   "say": "Le même orange que le numéro inconnu.",
+   "cap": "LE MÊME *ORANGE*...",
+   "hl": "o",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 1,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   },
+   "tags": [
+    {
+     "k": "couleur",
+     "v": "orange",
+     "c": "o",
+     "at": [
+      600,
+      1150
+     ],
+     "delay": 0.4
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "tim": false,
+   "cut": true,
+   "bus": true,
+   "kylian": {
+    "x": 380,
+    "mood": "shock",
+    "look": [
+     0.9,
+     0
+    ]
+   },
+   "say": "Sept heures cinquante. Kylian rate le bus.",
+   "cap": "KYLIAN *RATE LE BUS*",
+   "hl": "b",
+   "shot": {
+    "x": 600,
+    "y": 1200,
+    "z": 1.05
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "tim": false,
+   "cut": true,
+   "speedlines": true,
+   "kylian": {
+    "x": 540,
+    "run": true,
+    "mood": "hurt",
+    "look": [
+     0.9,
+     0
+    ]
+   },
+   "say": "Il court derrière. Trois mètres.",
+   "cap": "IL COURT... *3 MÈTRES*",
+   "hl": "b",
+   "shot": {
+    "x": 540,
+    "y": 1100,
+    "z": 1.5
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "tim": false,
+   "cut": true,
+   "kylian": {
+    "x": 540,
+    "mood": "hurt",
+    "tilt": 10,
+    "look": [
+     0.2,
+     0.4
+    ],
+    "hands": {
+     "L": [
+      -100,
+      -240
+     ],
+     "R": [
+      100,
+      -240
+     ]
+    }
+   },
+   "say": "Il abandonne.",
+   "cap": "IL *ABANDONNE*",
+   "hl": "p",
+   "shot": {
+    "x": 540,
+    "y": 1000,
+    "z": 1.9
+   },
+   "sfx": [
+    [
+     "boing",
+     0.2
+    ]
+   ],
+   "tags": [
+    {
+     "k": "endurance de Kylian",
+     "v": "3 mètres",
+     "c": "p",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      540,
+      900
+     ],
+     "delay": 0.3
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "hallway",
+   "cut": true,
+   "kylian": true,
+   "act": "laugh",
+   "crowd": "laugh",
+   "sid": 7,
+   "say": "T'as couru, Tim-boule ? Après ton goûter ?",
+   "cap": "« APRÈS *TON GOÛTER* ? »",
+   "hl": "p",
+   "tim": {
+    "mood": "neutral",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 640,
+    "y": 1150,
+    "z": 1.25
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "hallway",
+   "cut": true,
+   "say": "Timothée répond : moi, un kilomètre. Toi, trois mètres.",
+   "cap": "« MOI 1 KM. *TOI 3 M* »",
+   "hl": "g",
+   "tim": {
+    "mood": "determined",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 540,
+    "y": 1050,
+    "z": 1.8
+   },
+   "push": 0.06,
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "hallway",
+   "cut": true,
+   "kylian": {
+    "mood": "shock",
+    "look": [
+     -0.8,
+     0
+    ]
+   },
+   "crowd": "laugh",
+   "say": "Toute la classe avait vu le bus partir.",
+   "cap": "TOUTE LA CLASSE *A VU*",
+   "hl": "y",
+   "tim": {
+    "mood": "happy",
+    "look": [
+     0.6,
+     0
+    ]
+   },
+   "shot": {
+    "x": 700,
+    "y": 1150,
+    "z": 1.3
+   },
+   "shake": 0.5,
+   "tags": [
+    {
+     "k": "réputation de Kylian",
+     "v": "-40",
+     "c": "r",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      830,
+      1000
+     ],
+     "delay": 0.5
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "chat",
+   "cut": true,
+   "say": "Le soir, même numéro inconnu.",
+   "cap": "MÊME *NUMÉRO*",
+   "hl": "o",
+   "sfx": [
+    "ding"
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 1,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     },
+     {
+      "name": "Inconnu",
+      "text": "bien couru ce matin 🏃",
+      "color": "#FFD7A8"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "chat",
+   "say": "Il répond : je sais que c'est toi. Capuche orange.",
+   "cap": "« JE SAIS *QUE C'EST TOI* »",
+   "hl": "y",
+   "sfx": [
+    [
+     "pop",
+     0.3
+    ]
+   ],
+   "ui": {
+    "type": "chat",
+    "animateFrom": 2,
+    "msgs": [
+     {
+      "name": "Inconnu",
+      "text": "je t'ai vu au gymnase 👀",
+      "color": "#FFD7A8"
+     },
+     {
+      "name": "Inconnu",
+      "text": "bien couru ce matin 🏃",
+      "color": "#FFD7A8"
+     },
+     {
+      "me": true,
+      "text": "je sais ke c toi. capuche orange.",
+      "seen": "Vu"
+     }
+    ],
+    "title": "Numéro inconnu",
+    "sub": "+33 6 •• •• •• ••",
+    "initial": "?",
+    "avatarColor": "#FF9A3C"
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "cut": true,
+   "runner": {
+    "x": 760,
+    "y": 1690,
+    "s": 1.0,
+    "run": false,
+    "look": [
+     -0.7,
+     0
+    ]
+   },
+   "say": "Le lendemain, six heures. La capuche l'attend.",
+   "cap": "LA CAPUCHE *L'ATTEND*",
+   "hl": "o",
+   "tim": {
+    "x": 330,
+    "mood": "sus",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.3
+   },
+   "push": 0.06,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ],
+    [
+     "heart",
+     0.5
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "cut": true,
+   "flash": true,
+   "ines": {
+    "x": 760,
+    "y": 1690,
+    "mood": "smirk",
+    "look": [
+     -0.7,
+     0
+    ]
+   },
+   "say": "Elle l'enlève. Inès.",
+   "cap": "*INÈS* !",
+   "hl": "p",
+   "sfx": [
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "tim": {
+    "x": 330,
+    "mood": "shock",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 680,
+    "y": 1150,
+    "z": 1.6
+   },
+   "tags": [
+    {
+     "k": "suspecte n° 1",
+     "v": "confirmée",
+     "c": "p",
+     "at": [
+      70,
+      330
+     ],
+     "to": [
+      760,
+      900
+     ],
+     "delay": 0.5
+    }
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "sid": 2,
+   "ines": {
+    "x": 760,
+    "y": 1690,
+    "mood": "happy",
+    "look": [
+     -0.7,
+     0
+    ]
+   },
+   "say": "Oui, c'est moi. Je cours ici tous les matins.",
+   "cap": "« OUI, *C'EST MOI* »",
+   "hl": "p",
+   "tim": {
+    "x": 330,
+    "mood": "shock",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 720,
+    "y": 1170,
+    "z": 1.8
+   },
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "street",
+   "sky": "dawn",
+   "sid": 2,
+   "cut": true,
+   "ines": {
+    "x": 760,
+    "y": 1690,
+    "mood": "sus",
+    "look": [
+     -0.8,
+     0.1
+    ]
+   },
+   "say": "Et je sais un truc sur Kylian.",
+   "cap": "« UN TRUC *SUR KYLIAN* »",
+   "hl": "r",
+   "tim": {
+    "x": 330,
+    "mood": "sus",
+    "look": [
+     0.8,
+     0
+    ]
+   },
+   "shot": {
+    "x": 740,
+    "y": 1190,
+    "z": 2.2
+   },
+   "push": 0.12,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ],
+    [
+     "heart",
+     0.5
+    ]
+   ],
+   "chip": "TIMOTHÉE · JOUR 2"
+  },
+  {
+   "scene": "bar",
+   "cut": true,
+   "chip": "DEMAIN · JOUR 3",
+   "say": "Confiance : trente sur cent. Ça monte.",
+   "cap": "CONFIANCE : *30 / 100*",
+   "hl": "g",
+   "tim": {
+    "mood": "happy",
+    "prop": null,
+    "look": [
+     0,
+     0
+    ],
+    "hands": {
+     "L": [
+      -90,
+      -280
+     ],
+     "R": [
+      90,
+      -280
+     ]
+    }
+   },
+   "ui": {
+    "type": "bar",
+    "label": "CONFIANCE",
+    "from": 22,
+    "to": 30,
+    "color": "g",
+    "mood": "happy"
+   }
+  },
+  {
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 3",
+   "say": "Demain, il s'entraîne avec qui ?",
+   "cap": "DEMAIN, *AVEC QUI* ?",
+   "ui": {
+    "type": "choice",
+    "cards": []
+   }
+  },
+  {
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 3",
+   "say": "La muscu avec le coach,",
+   "cap": "*LA MUSCU* AVEC LE COACH",
+   "hl": "y",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LE COACH",
+      "sub": "la muscu",
+      "color": "y",
+      "icon": "haltere",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "scene": "choice",
+   "chip": "DEMAIN · JOUR 3",
+   "say": "ou courir avec Inès ?",
+   "cap": "OU *AVEC INÈS* ?",
+   "hl": "p",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ]
+   ],
+   "ui": {
+    "type": "choice",
+    "cards": [
+     {
+      "title": "LE COACH",
+      "sub": "la muscu",
+      "color": "y",
+      "icon": "haltere",
+      "at": -1
+     },
+     {
+      "title": "INÈS",
+      "sub": "courir à 6 h",
+      "color": "p",
+      "icon": "course",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "scene": "gym",
+   "cut": true,
+   "mats": true,
+   "hero": true,
+   "tim": false,
+   "tint": "#ff7a3c",
+   "chip": "COMMENTE ↓",
+   "say": "Commente. Dans vingt-huit jours, tu sauras qui met Kylian au tapis.",
+   "cap": "DANS 28 JOURS : *QUI* ?",
+   "hl": "o",
+   "kylian": {
+    "x": 300,
+    "y": 1720,
+    "pose": "floor",
+    "mood": "shock",
+    "tilt": 12,
+    "look": [
+     0.8,
+     -0.6
+    ],
+    "hands": {
+     "L": [
+      -170,
+      -230
+     ],
+     "R": [
+      170,
+      -230
+     ]
+    }
+   },
+   "shot": {
+    "x": 560,
+    "y": 1150,
+    "z": 1.1
+   }
+  },
+  {
+   "scene": "end",
+   "chip": "",
+   "hold": 0.8,
+   "say": "Et si toi, tu vis ça : appelle le trente dix-huit. Gratuit, anonyme, confidentiel.",
+   "cap": "APPELLE LE *3018*",
+   "hl": "p",
+   "ui": {
+    "type": "end",
+    "head": "VICTIME OU TÉMOIN ?",
+    "big": "3018",
+    "lines": [
+     "Gratuit · anonyme · confidentiel",
+     "7j/7 · de 9 h à 23 h",
+     "Appli 3018 · 3018.fr"
+    ],
+    "foot": "Parles-en. Tu n'es pas seul."
+   }
+  }
+ ]
+}

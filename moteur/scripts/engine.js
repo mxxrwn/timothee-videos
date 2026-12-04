@@ -553,6 +553,94 @@ SCENES.notebook = (b, lt) => {
   return o;
 };
 
+// Rue à l'aube (6 h du matin) : b.sky night|dawn, b.run (Timothée court, décor qui défile), b.pigeon, b.runner (coureur
+// à capuche orange au loin), b.oldman (papi + chien), b.ines, b.kylian, b.bus (le bus s'en va), b.clock "05:59"
+function runSwing(t, lt, amp = 1, speed = 9) {
+  const a = Math.sin(lt * speed + (t.seed || 0));
+  t.pose = 'run'; t.runPh = lt * speed + (t.seed || 0);
+  t.y = (t.y || 1700) - Math.abs(Math.cos(lt * speed + (t.seed || 0))) * 18 * amp;
+  t.hands = t.hands || { L: [-120 - 20 * a, -300 + 70 * a], R: [120 - 20 * a, -300 - 70 * a] };
+  return t;
+}
+SCENES.street = (b, lt) => {
+  const night = b.sky === 'night';
+  const top = night ? '#0d1030' : '#1d2a5c', mid = night ? '#1d2147' : '#7b5aa0', low = night ? '#2b2a55' : '#ff9e5e';
+  let o = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="0.55" stop-color="${mid}"/><stop offset="1" stop-color="${low}"/></linearGradient>
+  <radialGradient id="lampg"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.75"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>`;
+  o += `<rect x="-200" y="-200" width="1480" height="1400" fill="url(#sky)"/>`;
+  if (!night) o += `<circle cx="760" cy="1120" r="150" fill="#ffd27a" opacity="0.85"/>`;
+  else o += `<circle cx="820" cy="300" r="60" fill="#fff6d6"/><circle cx="798" cy="286" r="60" fill="${top}"/>`;
+  const sc = b.run ? (lt * 260) % 1480 : 0;
+  // immeubles (défilent en parallaxe quand il court)
+  for (let r = 0; r < 2; r++) {
+    const col = r ? (night ? '#14163a' : '#3b2f5e') : (night ? '#1c1f4a' : '#4c3d73');
+    for (let i = -1; i < 9; i++) {
+      const w = 190 + rnd(i * 5 + r) * 90, h = 380 + rnd(i * 11 + r * 3) * 420 - r * 120;
+      let x = -200 + i * 220 + r * 80 - (sc * (r ? 0.5 : 0.25)) % 220;
+      const y = 1180 - h;
+      o += `<rect x="${x}" y="${y}" width="${w}" height="${h + 20}" fill="${col}" stroke="${INK}" stroke-width="5"/>`;
+      for (let wy = y + 40; wy < 1130; wy += 80) for (let wx = x + 25; wx < x + w - 40; wx += 60) {
+        const lit = rnd(Math.floor(wx * 0.37 + wy * 1.3 + i)) > (night ? 0.78 : 0.86);
+        o += `<rect x="${wx}" y="${wy}" width="32" height="44" fill="${lit ? '#ffd77a' : (r ? '#241d40' : '#2e2552')}" opacity="${lit ? 0.95 : 0.8}"/>`;
+      }
+    }
+  }
+  // trottoir + route
+  o += `<rect x="-200" y="1160" width="1480" height="200" fill="#3a3e55"/>`;
+  for (let i = -1; i < 9; i++) { const x = -200 + i * 220 - (sc * 1.0) % 220; o += `<rect x="${x}" y="1250" width="120" height="16" fill="#e9e3c8" opacity="0.8"/>`; }
+  o += `<rect x="-200" y="1360" width="1480" height="40" fill="#9a97a8" stroke="${INK}" stroke-width="6"/>`;
+  o += `<rect x="-200" y="1400" width="1480" height="900" fill="#6f6c82"/>`;
+  for (let i = -1; i < 12; i++) { const x = -200 + i * 160 - (sc * 1.6) % 160; o += `<path d="M ${x} 1400 L ${x - 120} 2200" stroke="#5f5c72" stroke-width="6"/>`; }
+  // réverbères
+  for (const lx0 of [80, 1000]) {
+    const lx = b.run ? ((lx0 - sc * 1.2) % 1480 + 1680) % 1480 - 200 : lx0;
+    o += `<rect x="${lx - 12}" y="520" width="24" height="880" fill="#2a2a3a" stroke="${INK}" stroke-width="5"/><path d="M ${lx} 530 q 0 -60 80 -60" stroke="#2a2a3a" stroke-width="20" fill="none"/><rect x="${lx + 50}" y="470" width="80" height="34" rx="10" fill="#ffe7a8" stroke="${INK}" stroke-width="5"/>`;
+    o += `<ellipse cx="${lx + 90}" cy="700" rx="${night ? 260 : 170}" ry="${night ? 380 : 260}" fill="url(#lampg)" opacity="${night ? 0.9 : 0.5}"/>`;
+  }
+  if (b.clock) o += `<g transform="translate(860 300)"><rect x="-170" y="-80" width="340" height="150" rx="22" fill="#111" stroke="${INK}" stroke-width="8"/><text x="0" y="40" text-anchor="middle" font-family="Anton" font-size="110" fill="#ff4f4f">${esc(b.clock)}</text></g>`;
+  if (b.bus) {
+    const k = clamp(lt / 2.2, 0, 1), bx = lerp(620, 1500, k * k);
+    o += `<g transform="translate(${bx} 1060)"><rect x="-260" y="-220" width="560" height="300" rx="30" fill="#2EA36B" stroke="${INK}" stroke-width="8"/>${[0, 1, 2, 3].map(i => `<rect x="${-230 + i * 130}" y="-190" width="105" height="110" rx="10" fill="#bfe6ff" stroke="${INK}" stroke-width="5"/>`).join('')}<text x="20" y="40" text-anchor="middle" font-family="Anton" font-size="52" fill="#fff">COLLÈGE</text><circle cx="-160" cy="90" r="46" fill="#222" stroke="${INK}" stroke-width="6"/><circle cx="180" cy="90" r="46" fill="#222" stroke="${INK}" stroke-width="6"/></g>`;
+  }
+  // personnages du fond
+  if (b.runner) {
+    const r = Object.assign({ who: 'mystery', top: '#FF7A1A', pants: '#1b1a24', x: 830, y: 1430, s: 0.62, look: [-0.4, 0], tall: 1.0 }, b.runner === true ? {} : b.runner);
+    if (r.run !== false) runSwing(r, lt, 0.6, 8);
+    o += P(r, lt);
+  }
+  if (b.oldman) {
+    const om = Object.assign({ who: 'kid', skin: '#e6b896', hair: '#e8e8e8', hairStyle: 'short', beard: true, glasses: true, top: '#7a6a55', pants: '#4a4a55', x: 800, y: 1560, s: 0.85, mood: 'smirk', look: [-0.6, 0] }, b.oldman === true ? {} : b.oldman);
+    if (om.run !== false) runSwing(om, lt, 0.5, 6);
+    o += P(om, lt);
+    const dx = om.x + 170, dy = om.y - 10 - Math.abs(Math.sin(lt * 12)) * 14;
+    o += `<g transform="translate(${dx} ${dy})"><ellipse cx="0" cy="-60" rx="80" ry="42" fill="#c98b4e" stroke="${INK}" stroke-width="6"/><circle cx="70" cy="-100" r="38" fill="#c98b4e" stroke="${INK}" stroke-width="6"/><circle cx="84" cy="-108" r="6" fill="#111"/><path d="M 52 -136 q -16 -20 -4 -36" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M -50 -26 l -10 30 M -20 -22 l 0 30 M 30 -22 l 6 30 M 56 -26 l 12 28" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M -80 -70 q -40 -20 -50 -60" stroke="${INK}" stroke-width="8" fill="none"/></g>`;
+  }
+  if (b.ines) {
+    const ip = Object.assign({ who: 'ines', top: '#FF7A1A', x: 760, y: 1680, s: 1.0, mood: 'neutral', look: [-0.7, 0] }, b.ines === true ? {} : b.ines);
+    if (ip.run) runSwing(ip, lt, 0.8, 9);
+    o += P(ip, lt);
+  }
+  if (b.kylian) {
+    const ky = Object.assign({ who: 'kylian', x: 760, y: 1700, s: 1.05, mood: 'shock', look: [0.8, 0] }, b.kylian === true ? {} : b.kylian);
+    if (ky.run) runSwing(ky, lt, 1, 11);
+    o += P(ky, lt);
+  }
+  if (b.tim !== false) {
+    const t = Object.assign({ who: 'tim', x: 540, y: 1700, s: 1.1, pose: 'stand', mood: 'determined', look: [0.6, 0] }, b.tim || {});
+    if (b.run || t.run) runSwing(t, lt, 1, 9);
+    o += P(t, lt);
+  }
+  if (b.pigeon) {
+    const pg = Object.assign({ x: 300, y: 1760, s: 1, walk: true }, b.pigeon === true ? {} : b.pigeon);
+    const px = pg.x + (pg.dx || 0) * clamp(lt / 1.6, 0, 1), hb = pg.walk ? Math.sin(lt * 14) * 10 : 0;
+    o += `<g transform="translate(${px} ${pg.y}) scale(${pg.s})"><ellipse cx="0" cy="-70" rx="78" ry="56" fill="#8f97b0" stroke="${INK}" stroke-width="7"/><path d="M -60 -80 q -70 -10 -90 30 q 50 10 90 -6" fill="#757d96" stroke="${INK}" stroke-width="6"/><g transform="translate(${hb} 0)"><circle cx="70" cy="-130" r="34" fill="#8f97b0" stroke="${INK}" stroke-width="7"/><circle cx="82" cy="-138" r="7" fill="#ff7a1a"/><circle cx="83" cy="-138" r="3" fill="#111"/><path d="M 100 -126 l 26 6 l -26 8 Z" fill="#e9b44c" stroke="${INK}" stroke-width="4"/></g><path d="M 50 -104 q 12 20 0 40" stroke="#5fae8f" stroke-width="12" fill="none"/><path d="M -10 -16 l ${pg.walk ? Math.sin(lt * 14) * 10 : 0} 26 M 20 -16 l ${pg.walk ? -Math.sin(lt * 14) * 10 : 0} 26" stroke="#e98b6a" stroke-width="8" stroke-linecap="round"/></g>`;
+  }
+  if (b.sweat && b.tim !== false) for (let i = 0; i < 3; i++) { const k = ((lt * 1.4 + i / 3) % 1); o += `<path d="M ${640 + i * 40} ${830 + k * 120} q 12 22 0 34 q -12 -12 0 -34 Z" fill="#9be7ff" stroke="${INK}" stroke-width="4" opacity="${(1 - k).toFixed(2)}"/>`; }
+  if (b.speedlines) for (let i = 0; i < 7; i++) { const y = 500 + rnd(i * 3) * 1200, x = ((rnd(i) * 1480 - lt * 2200) % 1480 + 1480) % 1480 - 200; o += `<rect x="${x}" y="${y}" width="${160 + rnd(i + 5) * 200}" height="8" rx="4" fill="#fff" opacity="0.45"/>`; }
+  o += vignette(night ? 0.75 : 0.5);
+  return o;
+};
+
 /* ---------- écrans UI (espace écran) ---------- */
 function sunburst(lt, c1 = '#1d1b3f', c2 = '#24224c') {
   let o = `<rect width="${W}" height="${H}" fill="${c1}"/><g transform="translate(540 960) rotate(${lt * 6})">`;
@@ -788,7 +876,7 @@ function render(t) {
   document.getElementById('bg').innerHTML = svg(bg);
   document.getElementById('fg').innerHTML = svg(fg + over + grain + `<rect width="${W}" height="${H}" fill="#fff" opacity="${fl.toFixed(3)}"/><rect width="${W}" height="${H}" fill="#000" opacity="${Math.max(fadeIn, fadeOut).toFixed(3)}"/>`);
   const cv = document.getElementById('gl');
-  if (window.ENGINE3D && CHARS.length && !isUI) { cv.style.display = 'block'; window.ENGINE3D.render(CHARS, cam, sceneName, sceneT); }
+  if (window.ENGINE3D && CHARS.length && !isUI) { cv.style.display = 'block'; window.ENGINE3D.render(CHARS, cam, sceneName === 'street' && beat.sky === 'night' ? 'street_night' : sceneName, sceneT); }
   else cv.style.display = 'none';
   document.getElementById('stage').style.filter = beat.rewind ? 'grayscale(0.7) contrast(1.15)' : beat.tint ? 'saturate(1.2)' : 'none';
   return i;

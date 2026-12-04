@@ -6,7 +6,7 @@
   ],
   "fuseau": "Europe/Paris",
   "jauges": {
-    "CONFIANCE": 22,
+    "CONFIANCE": 30,
     "FORCE": 7
   },
   "episodes": [
@@ -73,8 +73,55 @@
         ]
       },
       "option_par_defaut": "course",
-      "resultat_vote": null,
+      "resultat_vote": {
+        "gagnant": "course",
+        "votes": {
+          "course": 0,
+          "muscu": 0
+        },
+        "note": "Windsor (cache, pas de rafraîchissement à la demande) ne remonte ni la vidéo de l'ép. 2 ni aucun commentaire le 4 déc. à 0 h 40 → option par défaut"
+      },
       "note": "Tâche de 20 h lancée à 20 h 01 (après l'heure) : épisode programmé dès la fin du rendu, pas à 20 h pile."
+    },
+    {
+      "numero": 3,
+      "fichier": "episodes/ep03.json",
+      "titre": "Doublé par un pigeon",
+      "sortie": "2026-12-04T09:00:00+01:00",
+      "video_url": "https://raw.githubusercontent.com/mxxrwn/timothee-videos/vid-ep03/ep03.mp4",
+      "buffer_post_id": "6b1202c8714919c4a84d6b1a",
+      "description": "6 h du matin, quelqu'un le suit dans le noir… 👀 Et c'est qui, la capuche orange ?\nLe coach 🏋️ ou Inès 🏃 ? Vote en commentaire, l'épisode suivant dépend de toi 👇\n\n#harcelement #harcelementscolaire #histoire #animation3d #serie #pourtoi #course",
+      "question": "Demain, Timothée s'entraîne avec qui ?",
+      "options": {
+        "coach": [
+          "coach",
+          "muscu",
+          "muscul",
+          "malik",
+          "🏋",
+          "fonte",
+          "salle"
+        ],
+        "ines": [
+          "ines",
+          "inès",
+          "courir",
+          "course",
+          "🏃",
+          "run"
+        ]
+      },
+      "option_par_defaut": "coach",
+      "resultat_vote": null,
+      "jauges": {
+        "CONFIANCE": [
+          22,
+          30
+        ],
+        "FORCE": 7
+      },
+      "compte_a_rebours": "J-28",
+      "duree_s": 63.0
     }
   ],
   "buffer": {
